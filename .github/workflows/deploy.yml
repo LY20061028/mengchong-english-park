@@ -7,107 +7,39 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: gh-pages-publish
   cancel-in-progress: true
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - name: Checkout
+      - name: Checkout main with dist
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
-      - name: Configure git identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Prepare static site
+      - name: Ensure dist exists
         shell: bash
         run: |
-          set +e
-          echo "[]" > metrics.json
-          if [ -f dist/index.html ]; then
-            echo "Using cached dist/ in repository"
-            mkdir -p _site
-            cp -r dist/. _site/
-            exit 0
-          fi
-          MIRRORS=(
-            "https://rofuy-101-126-48-137.run.pinggy-free.link/static_bundle.zip"
-            "https://uzkix-101-126-48-137.free.pinggy.net/static_bundle.zip"
-          )
-          ok=0
-          for m in "${MIRRORS[@]}"; do
-            echo "Trying mirror: $m"
-            rm -f bundle.zip
-            line=$(curl -sL -H "Bypass-Tunnel-Reminder: true" -A "curl/8.0" --connect-timeout 15 --max-time 180 --speed-limit 20480 --speed-time 15 -o bundle.zip -w "{\"mirror\":\"$m\",\"http\":%{http_code},\"bytes\":%{size_download},\"speed\":%{speed_download},\"time\":%{time_total}}" "$m")
-            rc=$?
-            echo "result rc=$rc $line"
-            python3 -c "import json,sys; a=json.loads(open('metrics.json').read()); d=json.loads('''$line'''); d['rc']=$rc; a.append(d); open('metrics.json','w').write(json.dumps(a))" || true
-            if [ "$rc" -eq 0 ] && python3 -c "import sys,os,zipfile; sys.exit(0 if zipfile.is_zipfile('bundle.zip') and os.path.getsize('bundle.zip')>30000000 else 1)"; then
-              ok=1
-              break
-            fi
-          done
-          if [ "$ok" -ne 1 ]; then
-            echo "All mirrors failed"
-            exit 1
-          fi
-          rm -rf src_pkg _site
-          mkdir -p src_pkg _site
-          python3 -c "import zipfile; zipfile.ZipFile('bundle.zip').extractall('src_pkg')"
-          cp -r src_pkg/. _site/
-          touch _site/.nojekyll
-          mkdir -p dist
-          cp -r _site/. dist/
-          git add dist
-          git commit -m "chore: cache built static site [skip ci]" || true
-          git push origin HEAD:main || echo "cache push failed, continue deploy"
-          du -sh _site
-          exit 0
+          test -f dist/index.html && echo "dist ready ($(find dist -type f | wc -l) files)" || (echo "dist missing" && exit 1)
 
-      - name: Save download diagnostics to build-diag branch
-        if: always()
+      - name: Publish dist to gh-pages branch root
         shell: bash
         run: |
-          set +e
-          rm -rf /tmp/diagrepo
-          mkdir -p /tmp/diagrepo
-          cp metrics.json /tmp/diagrepo/metrics.json
-          cd /tmp/diagrepo
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          cp -r dist/. /tmp/ghp/
+          touch /tmp/ghp/.nojekyll
+          cd /tmp/ghp
           git init -q
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -q -b build-diag
-          git add metrics.json
-          git commit -q -m "diag [skip ci]"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build-diag
-
-      - name: Setup Pages (auto enable if needed)
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git checkout -q -b gh-pages
+          git add -A
+          git commit -q -m "Deploy static site to gh-pages"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages:gh-pages
+          echo "Published gh-pages branch"
