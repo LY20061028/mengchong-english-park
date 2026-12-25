@@ -1,0 +1,91 @@
+name: Probe CDN Render
+on:
+  push:
+    paths: ['.probe-trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe CDN candidates and render in headless Chrome
+        shell: bash
+        run: |
+          set +e
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PYEOF'
+          import subprocess, json, os
+
+          candidates = [
+              "https://raw.githack.com/LY20061028/mengchong-english-park/main/dist/index.html",
+              "https://rawcdn.githack.com/LY20061028/mengchong-english-park/main/dist/index.html",
+              "https://cdn.statically.io/gh/LY20061028/mengchong-english-park/main/dist/index.html",
+              "https://cdn.jsdelivr.net/gh/LY20061028/mengchong-english-park@main/dist/index.html"
+          ]
+
+          def probe_asset(url, range_head=False):
+              cmd = ["curl", "-sL", "--max-time", "25", "-D", "/tmp/hdr_probe", "-o", "/tmp/body_probe"]
+              if range_head: cmd += ["-r", "0-1023"]
+              cmd += [url]
+              subprocess.run(cmd, capture_output=True, text=True)
+              raw_h = open("/tmp/hdr_probe").read() if os.path.exists("/tmp/hdr_probe") else ""
+              blocks = [b for b in re_split_headers(raw_h) if b.strip()]
+              last_h = blocks[-1] if blocks else raw_h
+              lines = last_h.replace("\r","").split("\n")
+              status = lines[0] if lines else ""
+              ctype = ""
+              for l in lines:
+                  if l.lower().startswith("content-type:"): ctype = l.split(":",1)[1].strip()
+              size = os.path.getsize("/tmp/body_probe") if os.path.exists("/tmp/body_probe") else 0
+              final_url = url
+              if url.endswith("index.html"):
+                  r2 = subprocess.run(["curl","-sL","-o","/dev/null","-w","%{url_effective}","--max-time","25",url], capture_output=True, text=True)
+                  final_url = r2.stdout.strip() or url
+              return {"http": status, "ctype": ctype, "size": size, "final_url": final_url}
+
+          def re_split_headers(s):
+              import re
+              return re.split(r"\r?\n\r?\n", s)
+
+          report = []
+          best = None
+          for c in candidates:
+              base_dir = c[:c.rfind("/")+1]
+              h = probe_asset(c)
+              css = probe_asset(base_dir + "style.css")
+              js = probe_asset(base_dir + "js/pet-core.js")
+              item = {"index": c, "html": h, "css": css, "js": js}
+              report.append(item)
+              ok = ("200" in h["http"] and "text/html" in h["ctype"].lower() and "200" in css["http"] and ("javascript" in js["ctype"].lower() or "octet" in js["ctype"].lower()))
+              if ok and not best:
+                  best = h["final_url"]
+          os.makedirs("/tmp/probeout", exist_ok=True)
+          chrome = subprocess.run(["bash","-lc","which google-chrome || which chromium-browser || which chromium"], capture_output=True, text=True).stdout.strip()
+          browser_res = {"chrome": chrome}
+          if best and chrome:
+              dom_r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--virtual-time-budget=10000", "--dump-dom", best], capture_output=True, text=True, timeout=90)
+              open("/tmp/probeout/dom.html","w").write(dom_r.stdout)
+              subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--window-size=390,844", "--virtual-time-budget=10000", "--screenshot=/tmp/probeout/screenshot.png", best], capture_output=True, text=True, timeout=90)
+              d = dom_r.stdout
+              browser_res["best_url"] = best
+              browser_res["dom_len"] = len(d)
+              browser_res["has_app_text"] = ('萌宠' in d or '游戏' in d or '昵称' in d)
+              browser_res["stderr_tail"] = dom_r.stderr[-800:]
+          open("/tmp/probeout/report.json","w").write(json.dumps({"report": report, "browser": browser_res}, ensure_ascii=False, indent=2))
+          PYEOF
+          ls -la /tmp/probeout
+          rm -rf /tmp/diagrepo
+          mkdir -p /tmp/diagrepo
+          cp -r /tmp/probeout/. /tmp/diagrepo/
+          cd /tmp/diagrepo
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b cdn-probe
+          git add -A
+          git commit -q -m "cdn probe results [skip ci]"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cdn-probe
