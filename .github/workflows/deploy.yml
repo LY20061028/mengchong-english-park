@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -17,34 +17,68 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Download packaged app and extract static frontend
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Prepare static site (repo cache or mirrors)
         shell: bash
         run: |
-          set -euo pipefail
-          curl -fL --retry 3 --retry-delay 5 --connect-timeout 20 "https://aka.doubaocdn.com/s/UEl2YKqIXB" -o bundle.zip
-          ls -lh bundle.zip
-          test "$(stat -c%s bundle.zip)" -gt 30000000
-          mkdir -p src_pkg
-          python3 -c "import zipfile; zipfile.ZipFile('bundle.zip').extractall('src_pkg')"
-          SRC="$(find src_pkg -maxdepth 3 -name index.html -printf '%h\n' | head -n 1)"
-          echo "Source folder: $SRC"
-          test -f "$SRC/index.html"
-          mkdir -p _site/js
-          cp "$SRC/index.html" _site/
-          for f in app.js game.js audio.js ink.js icons.js style.css game6.css mobile.css 0.jpg 1.jpg 2.jpg 3.jpg 4.jpg cat.jpg hall.jpg letters.jpg rewards.jpg back.svg; do
-            if [ -f "$SRC/$f" ]; then cp "$SRC/$f" _site/; fi
-          done
-          cp -r "$SRC/art" "$SRC/assets" _site/
-          cp "$SRC"/js/*.js _site/js/
-          touch _site/.nojekyll
-          echo "=== Built static site ==="
+          set -uo pipefail
+          if [ -f dist/index.html ]; then
+            echo "Using cached dist/ in repository"
+            mkdir -p _site
+            cp -r dist/. _site/
+          else
+            rm -f bundle.zip
+            MIRRORS=(
+              "https://hctlc-101-126-53-103.run.pinggy-free.link/static_bundle.zip"
+              "https://itrbg-101-126-53-103.free.pinggy.net/static_bundle.zip"
+            )
+            ok=0
+            for m in "${MIRRORS[@]}"; do
+              echo "Trying mirror: $m"
+              rm -f bundle.zip
+              curl -fL -H "Bypass-Tunnel-Reminder: true" -A "curl/8.0" --connect-timeout 15 --max-time 150 --speed-limit 20480 --speed-time 15 -o bundle.zip "$m"
+              if python3 -c "import sys,zipfile; ok=zipfile.is_zipfile('bundle.zip') and __import__('os').path.getsize('bundle.zip')>30000000; sys.exit(0 if ok else 1)" 2>/dev/null; then
+                ok=1
+                echo "Mirror OK: $m"
+                break
+              else
+                echo "Mirror failed or invalid zip: $m"
+              fi
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo '{"error":"all mirrors failed"}' > mirror-error.json
+              git checkout -B build-diag || true
+              cp mirror-error.json mirror-error.json 2>/dev/null || true
+              git add mirror-error.json
+              git commit -m "diag: mirror failure [skip ci]" || true
+              git push origin build-diag --force || true
+              exit 1
+            fi
+            mkdir -p src_pkg
+            python3 -c "import zipfile; zipfile.ZipFile('bundle.zip').extractall('src_pkg')"
+            rm -rf _site
+            mkdir -p _site
+            cp -r src_pkg/. _site/
+            touch _site/.nojekyll
+            mkdir -p dist
+            cp -r _site/. dist/
+            git add dist
+            git commit -m "chore: cache built static site [skip ci]" || true
+            git push origin HEAD:main || echo "cache push failed, continue deploy"
+          fi
           du -sh _site
           ls -la _site
-          ls -la _site/js
 
       - name: Setup Pages (auto enable if needed)
         uses: actions/configure-pages@v5
