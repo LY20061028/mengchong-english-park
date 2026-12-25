@@ -1,0 +1,95 @@
+{
+  "report": [
+    {
+      "index": "https://raw.githack.com/LY20061028/mengchong-english-park/main/dist/index.html",
+      "html": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/html; charset=utf-8",
+        "size": 2689,
+        "final_url": "https://raw.githack.com/LY20061028/mengchong-english-park/main/dist/index.html"
+      },
+      "css": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/css; charset=utf-8",
+        "size": 105924,
+        "final_url": "https://raw.githack.com/LY20061028/mengchong-english-park/main/dist/style.css"
+      },
+      "js": {
+        "http": "HTTP/2 200 ",
+        "ctype": "application/javascript; charset=utf-8",
+        "size": 26198,
+        "final_url": "https://raw.githack.com/LY20061028/mengchong-english-park/main/dist/js/pet-core.js"
+      }
+    },
+    {
+      "index": "https://rawcdn.githack.com/LY20061028/mengchong-english-park/main/dist/index.html",
+      "html": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/html; charset=utf-8",
+        "size": 2689,
+        "final_url": "https://rawcdn.githack.com/LY20061028/mengchong-english-park/main/dist/index.html"
+      },
+      "css": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/css; charset=utf-8",
+        "size": 105924,
+        "final_url": "https://rawcdn.githack.com/LY20061028/mengchong-english-park/main/dist/style.css"
+      },
+      "js": {
+        "http": "HTTP/2 200 ",
+        "ctype": "application/javascript; charset=utf-8",
+        "size": 26198,
+        "final_url": "https://rawcdn.githack.com/LY20061028/mengchong-english-park/main/dist/js/pet-core.js"
+      }
+    },
+    {
+      "index": "https://cdn.statically.io/gh/LY20061028/mengchong-english-park/main/dist/index.html",
+      "html": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/plain; charset=utf-8",
+        "size": 2689,
+        "final_url": "https://cdn.statically.io/gh/LY20061028/mengchong-english-park@main/dist/index.html"
+      },
+      "css": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/css; charset=utf-8",
+        "size": 2689,
+        "final_url": "https://cdn.statically.io/gh/LY20061028/mengchong-english-park/main/dist/style.css"
+      },
+      "js": {
+        "http": "HTTP/2 200 ",
+        "ctype": "application/javascript; charset=utf-8",
+        "size": 26198,
+        "final_url": "https://cdn.statically.io/gh/LY20061028/mengchong-english-park/main/dist/js/pet-core.js"
+      }
+    },
+    {
+      "index": "https://cdn.jsdelivr.net/gh/LY20061028/mengchong-english-park@main/dist/index.html",
+      "html": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/plain; charset=utf-8",
+        "size": 2689,
+        "final_url": "https://cdn.jsdelivr.net/gh/LY20061028/mengchong-english-park@main/dist/index.html"
+      },
+      "css": {
+        "http": "HTTP/2 200 ",
+        "ctype": "text/css; charset=utf-8",
+        "size": 105924,
+        "final_url": "https://cdn.jsdelivr.net/gh/LY20061028/mengchong-english-park@main/dist/style.css"
+      },
+      "js": {
+        "http": "HTTP/2 200 ",
+        "ctype": "application/javascript; charset=utf-8",
+        "size": 26198,
+        "final_url": "https://cdn.jsdelivr.net/gh/LY20061028/mengchong-english-park@main/dist/js/pet-core.js"
+      }
+    }
+  ],
+  "browser": {
+    "chrome": "/usr/bin/google-chrome",
+    "best_url": "https://raw.githack.com/LY20061028/mengchong-english-park/main/dist/index.html",
+    "dom_len": 15318,
+    "has_app_text": false,
+    "stderr_tail": "ect_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files\n[2225:2225:1225/153156.185989:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[2225:2249:1225/153156.186234:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[2225:2225:1225/153156.200263:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n"
+  }
+}
