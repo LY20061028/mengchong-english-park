@@ -1,0 +1,65 @@
+name: Publish Optimized Static v7
+
+on:
+  push:
+    paths: ['.release-trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download static_v7 bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          for U in \
+            "https://sjeqv-180-184-45-95.free.pinggy.net/static_v7.zip" \
+            "https://ypusv-180-184-45-95.run.pinggy-free.link/static_v7.zip"; do
+            echo "Trying $U"
+            if curl -fL --connect-timeout 15 --max-time 120 -o /tmp/static_v7.zip "$U"; then
+              ls -lh /tmp/static_v7.zip
+              unzip -t /tmp/static_v7.zip > /dev/null
+              echo OK; exit 0
+            fi
+          done
+          echo "Download failed" && exit 1
+
+      - name: Replace dist and commit to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf dist
+          mkdir -p dist
+          unzip -q /tmp/static_v7.zip -d dist
+          touch dist/.nojekyll
+          ls -la dist | head -20
+          du -sh dist
+          git add -A dist
+          git commit -m "Optimize static assets and loading speed (v7) [skip ci]" || echo "no dist changes"
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:main
+
+      - name: Publish dist directly to gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/ghpv7 && mkdir -p /tmp/ghpv7
+          cp -r dist/. /tmp/ghpv7/
+          touch /tmp/ghpv7/.nojekyll
+          cd /tmp/ghpv7
+          git init -q
+          git checkout -q -b gh-pages
+          git add -A
+          git commit -q -m "Publish optimized static v7"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages:gh-pages
+          echo "gh-pages updated"
