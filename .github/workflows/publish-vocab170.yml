@@ -1,0 +1,37 @@
+name: publish-vocab170
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-vocab170.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+      - name: Download and sync 170-word files to main dist and gh-pages
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 -H "X-Pinggy-No-Screen: true" "https://gysvm-180-184-45-21.run.pinggy-free.link/vocab170_static.zip" -o /tmp/vocab170.zip
+          python3 -c "import zipfile; assert zipfile.ZipFile('/tmp/vocab170.zip').testzip() is None"
+          mkdir -p /tmp/pkg
+          unzip -q -o /tmp/vocab170.zip -d /tmp/pkg
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp /tmp/pkg/index.html dist/index.html
+          cp /tmp/pkg/app.js dist/app.js
+          cp /tmp/pkg/js/vocab-data.js dist/js/vocab-data.js
+          git add dist/index.html dist/app.js dist/js/vocab-data.js
+          git commit -m "chore(dist): sync expanded 170-word vocabulary [skip ci]" || echo "no dist changes"
+          git push origin HEAD:main
+          git fetch origin gh-pages
+          git checkout -B gh-pages-sync origin/gh-pages
+          cp /tmp/pkg/index.html index.html
+          cp /tmp/pkg/app.js app.js
+          cp /tmp/pkg/js/vocab-data.js js/vocab-data.js
+          git add index.html app.js js/vocab-data.js
+          git commit -m "feat: expand unified vocabulary to 170 words (units 2-11 x 15)" || echo "no gh-pages changes"
+          git push origin HEAD:gh-pages
