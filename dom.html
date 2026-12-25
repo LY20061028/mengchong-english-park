@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+<meta charset="utf-8">
+<title>External Content Notice | rawgit.hack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="You are about to view a page hosted in a third-party Git repository.">
+
+<link rel="search" type="application/opensearchdescription+xml" href="//rawcdn.githack.com/neoascetic/rawgithack/9c6ff04/web/internal/opensearch.xml" title="rawgit.hack">
+<link rel="icon" href="//rawcdn.githack.com/neoascetic/rawgithack/2358462/web/internal/sushi.svg">
+
+<style>
+:root {
+  --color-bg:               #fff;
+  --color-text:             #333;
+  --color-text-muted:       #555;
+  --color-link:             #0000ff;
+  --color-border:           #efefef;
+  --color-border-ui:        #dfdfdf;
+  --color-surface:          #f8f8f8;
+  --color-active:           #badeff;
+  --color-invalid-bg:       #FFF7F7;
+  --color-valid-bg:         #F2FFEB;
+  --color-highlight-bg:     rgba(255, 255, 0, 0.10);
+  --color-highlight-border: rgba(255, 255, 0, 0.50);
+  --color-success:          #2a7a2a;
+  --color-error:            #c0392b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:               #1e1e1e;
+    --color-text:             #ccc;
+    --color-text-muted:       #888;
+    --color-link:             #6ab0f5;
+    --color-border:           #333;
+    --color-border-ui:        #444;
+    --color-surface:          #2a2a2a;
+    --color-active:           #1a3a5c;
+    --color-invalid-bg:       #2a1515;
+    --color-valid-bg:         #152a15;
+    --color-highlight-bg:     rgba(255, 255, 0, 0.05);
+    --color-highlight-border: rgba(255, 255, 0, 0.25);
+    --color-success:          #4caf50;
+    --color-error:            #e57373;
+  }
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: light dark;
+}
+
+html, button, input, textarea {
+  font: 16px/1.5 'Trebuchet MS', sans-serif;
+}
+
+body {
+  margin: 0 auto;
+  padding: 0;
+}
+
+a { color: var(--color-link); }
+
+.offscreen {
+  left: -9999px;
+  position: absolute;
+}
+
+/* -- Header ---------------------------------------------------------------- */
+.hd {
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 1em;
+}
+
+.hd .logo svg {
+  margin: 0 0.2em 0 0.4em;
+  width: 56px;
+  height: auto;
+  position: relative;
+  top: 15px;
+}
+
+.hd .nav ul {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.hd .nav li {
+  display: inline-block;
+  line-height: 48px;
+  margin: 0 0.6em;
+}
+
+.hd .nav a, .hd .nav {
+  border: 0;
+  color: var(--color-text-muted);
+  padding: 5px 8px;
+  text-decoration: none;
+}
+
+.hd .nav a:hover {
+  background: var(--color-border);
+}
+
+.hd .title {
+  color: var(--color-text);
+  font-size: 2em;
+  line-height: 48px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hd .title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .hd {
+    justify-content: center;
+    gap: 0 1em;
+  }
+
+  .hd .logo svg {
+    height: 20px;
+    width: auto;
+    top: 4px;
+  }
+
+  .hd .nav li {
+    margin: 0 0.2em;
+  }
+
+  .hd .nav a {
+    padding: 3px 4px;
+  }
+
+  .hd .title {
+    font-size: 1.2em;
+  }
+}
+
+/* -- Content --------------------------------------------------------------- */
+.bd,
+.ft {
+  padding: 0 30px;
+}
+
+.bd {
+  margin: 0 auto;
+  max-width: 1140px;
+}
+
+.hero {
+  font-size: 3em;
+  line-height: 1.5;
+  padding: 0 3em;
+  text-align: center;
+}
+
+.hero .desc {
+  font-size: 1rem;
+  display: block;
+}
+
+.url {
+  background: var(--color-surface);
+  border: none;
+  padding-left: 6px;
+  padding-right: 6px;
+  text-align: center;
+  width: 100%;
+}
+
+/* -- URL container --------------------------------------------------------- */
+.url-container {
+  display: flex;
+  border: 1px solid var(--color-border-ui);
+}
+
+.url-action-button {
+  white-space: nowrap;
+  text-align: center;
+  border: none;
+  border-left: 1px solid var(--color-border-ui);
+  cursor: pointer;
+  display: inline-block;
+  min-width: 5em;
+}
+
+.url-action-button:hover, .url-action-button:disabled {
+  background: var(--color-border);
+}
+
+.url-action-button:disabled {
+  cursor: not-allowed;
+}
+
+.url-action-button:active:not(:disabled) {
+  background: var(--color-active);
+}
+
+/* -- Footer ---------------------------------------------------------------- */
+.ft {
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.8em;
+  margin: 3em 0 0;
+}
+
+.ft a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (max-width: 975px) {
+  .bd,
+  .ft {
+    padding: 0 1em;
+  }
+
+  .hero { font-size: 1.6em; }
+}
+
+@media (max-width: 767px) {
+  .hero { font-size: 1.4em; padding: 0; }
+}
+</style>
+
+<link rel="preconnect" href="https://srv.carbonads.net"></head>
+
+<body>
+<header class="hd">
+  <h1 class="title">
+    <a href="/">
+      <span class="logo"><svg height="128pt" preserveAspectRatio="xMidYMid meet" viewBox="0 0 128 128" width="128pt" xmlns="http://www.w3.org/2000/svg"><path fill="salmon" d="m318 977c-115-40-206-115-269-221-30-51-16-64 45-43l46 16v-62c1-84 14-135 43-164 20-20 42-26 138-39 161-20 245-39 399-91 98-33 152-46 198-47 62-1 65 0 95 37 27 31 38 37 71 37 46 0 158 22 153 30-1 3-26 53-56 112-107 215-253 343-484 425-58 20-96 26-192 30-107 3-128 1-187-20zm114-22c-52-24-91-53-134-96-48-49-56-55-43-29 44 85 145 160 215 160 33-1 30-3-38-35zm236 4c9-1-12-7-48-15-88-19-165-59-217-110-48-48-56-46-18 6 33 45 106 95 157 108 67 17 82 20 96 16 8-2 21-4 30-5zm-445-72c-27-29-55-63-62-76-7-12-15-20-18-17-10 9 46 94 79 120 54 42 54 29 1-27zm610 1c14-11 3-13-65-13-96 0-155-19-224-71-33-25-42-29-34-15 14 27 65 65 120 90 52 24 175 29 203 9zm152-108 20-21-25 9c-83 30-221 17-311-29-32-16-40-17-31-6 16 19 91 57 136 68 17 5 67 6 111 4 63-4 83-9 100-25zm-575-56c89-21 231-90 315-154 99-75 165-117 227-141 29-11 55-23 57-25 3-2-6-15-19-29-34-37-100-34-225 10-140 50-270 81-410 100-151 20-152 21-170 55-19 37-21 186-2 193 27 11 166 6 227-9zm611-40c52-15 89-38 89-55 0-4-21 1-46 12-83 37-166 41-289 14-27-6-28-5-10 6 62 39 169 49 256 23zm67-135c34-11 69-30 77-42 8-11 13-22 12-24-2-1-35 11-75 27-39 17-110 36-159 44l-88 14 86 1c62 1 102-5 147-20z" transform="matrix(.1 0 0 -.1 0 128)"></path></svg>
+</span>
+      rawgit.hack
+    </a>
+  </h1>
+  <nav class="nav">
+    <ul>
+      <li><a href="https://status.githack.com/?r=neoascetic/raw.githack.com-monitor">Status</a></li>
+      <li><a href="https://github.com/neoascetic/rawgithack">Source code</a></li>
+      <li><a href="mailto:admin@githack.com?subject=Abuse">Report abuse</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<style>
+#githack-ad {
+    width: 360px;
+    max-height: 180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+}
+
+#githack-ad .ad {
+    --ea-bgcolor: var(--color-border);
+}
+
+#githack-ad.cb {
+    right: 10px;
+    bottom: 10px;
+}
+
+#githack-ad.cb #carbon-responsive {
+    --carbon-bg-primary: var(--color-border);
+    --carbon-bg-secondary: var(--color-border);
+    --carbon-text-color: var(--color-text);
+}
+
+@media only screen and (min-width: 768px) {
+  body { padding-bottom: 210px; }
+}
+
+@media only screen and (max-width: 767px) {
+  #githack-ad {
+    float: initial;
+    position: relative;
+    right: initial;
+    bottom: initial;
+    min-height: 180px;
+  }
+}
+</style>
+
+<div id="githack-ad" class="cb"><script async="" src="//cdn.carbonads.com/carbon.js?serve=CEADPK3U&amp;placement=rawgithackcom&amp;format=responsive" id="_carbonads_js"></script><div id="carbonads"><div id="carbon-responsive">
+<style>
+#carbon-responsive{all:initial;color:inherit;pointer-events:inherit;visibility:inherit}#carbon-responsive *{all:revert;color:inherit;font:inherit;margin:unset;padding:unset}#carbon-responsive :after,#carbon-responsive :before{all:revert}#carbon-responsive{--carbon-padding:1em;--carbon-max-char:20ch;--carbon-bg-primary:#fafafa;--carbon-bg-secondary:#ebebeb;--carbon-text-color:#333;display:flex;flex-direction:column;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:14px;gap:1ex;line-height:1.5;max-inline-size:400px;min-inline-size:130px}#carbon-responsive .carbon-responsive-wrap{background-color:var(--carbon-bg-primary);border:1px solid var(--carbon-bg-secondary);display:flex;flex-wrap:wrap;gap:var(--carbon-padding);padding:var(--carbon-padding)}#carbon-responsive .carbon-responsive-wrap-bg{border:none;overflow:hidden;position:relative}#carbon-responsive .carbon-responsive-wrap-bg:after,#carbon-responsive .carbon-responsive-wrap-bg:before{content:"";inset:0;position:absolute}#carbon-responsive .carbon-responsive-wrap-bg:before{background-position:50%;background-repeat:no-repeat;background-size:cover;z-index:0}#carbon-responsive .carbon-responsive-wrap-bg:after{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1}#carbon-responsive .carbon-responsive-wrap-bg>*{z-index:2}#carbon-responsive .carbon-responsive-wrap-bg,#carbon-responsive .carbon-responsive-wrap-bg a,#carbon-responsive .carbon-responsive-wrap-bg a:hover{color:#fff}#carbon-responsive a{text-decoration:none}#carbon-responsive a,#carbon-responsive a:hover{color:var(--carbon-text-color)}#carbon-responsive .carbon-img{flex:0 0 130px}#carbon-responsive .carbon-img img{display:block}#carbon-responsive .carbon-img img[width="130"]{height:100px;width:130px}#carbon-responsive .carbon-img-large{flex:0 0 100px}#carbon-responsive .carbon-img-large img{height:100px;-o-object-fit:cover;object-fit:cover;width:100px}#carbon-responsive .carbon-logo{display:block;flex-shrink:0;height:30px;width:auto}#carbon-responsive .carbon-tagline{display:block;font-weight:600;line-height:1.3}#carbon-responsive .carbon-img-large~.carbon-text{font-size:.85em}#carbon-responsive .carbon-text{flex-basis:var(--carbon-max-char);flex-grow:1;line-height:1.4;text-align:left}#carbon-responsive .carbon-responsive-wrap-bg .carbon-text{align-items:flex-start;display:flex;flex-direction:column;gap:2px}#carbon-responsive .carbon-description{display:block}#carbon-responsive .carbon-poweredby{color:inherit;font-size:.85em;opacity:.5;text-align:right}@keyframes carbon-fade-in{0%{opacity:0}to{opacity:1}}#carbon-responsive{animation:carbon-fade-in .4s ease-out both}#carbon-responsive.carbon-responsive--narrow .carbon-img,#carbon-responsive.carbon-responsive--narrow .carbon-img-large{flex:0 0 100%}#carbon-responsive.carbon-responsive--narrow .carbon-img img,#carbon-responsive.carbon-responsive--narrow .carbon-img-large img{height:auto;width:100%}
+
+</style>
+<div class="carbon-responsive-wrap">
+	<a href="https://srv.carbonads.net/ads/click/x/GTND4277FTYILKQWF6ALYKQUF6SI523MCKSDCZ3JCAAI523ICESIC27KFTBD62Q7CYBIC27UCKAD5237CKADVK7KC6SIL53LC6YDEK3EHJNCLSIZ" class="carbon-img" target="_blank" rel="noopener sponsored">
+		<img src="https://srv.carbonads.net/static/30242/bef3ad0a575bcdfb9330a5bfbf18c20cab876ad7" alt="ads via Carbon" border="0" height="100" width="130" data-statview="https://srv.carbonads.net/ads/viewable/x/GTND4277FTYILKQWF6ALYKQUF6SI523MCKSDCZ3JCAAI523ICESIC27KFTBD62Q7CYBIC27UCKAD5237CKADVK7KC6SIL53LC6YDEK3EHJSCL7ZUKHJCY7V?segment=placement:rawgithackcom">
+	</a>
+	<a href="https://srv.carbonads.net/ads/click/x/GTND4277FTYILKQWF6ALYKQUF6SI523MCKSDCZ3JCAAI523ICESIC27KFTBD62Q7CYBIC27UCKAD5237CKADVK7KC6SIL53LC6YDEK3EHJNCLSIZ" class="carbon-text" target="_blank" rel="noopener sponsored">
+		<span class="carbon-description">Give agents CI they can use as a tool call to prevent PR round trips. Start free with 30k mins/mo.</span>
+	</a>
+</div>
+<a href="http://carbonads.net/?utm_source=rawgithackcom&amp;utm_medium=ad_via_link&amp;utm_campaign=in_unit&amp;utm_term=carbon" class="carbon-poweredby" target="_blank" rel="noopener sponsored">ads via Carbon</a>
+</div></div></div>
+
+<script>
+(() => {
+  const CARBON_COUNTRIES = new Set([
+    'AT', 'AU', 'BE', 'CA', 'CH', 'DE', 'DK', 'ES', 'FI', 'FR', 'GB',
+    'GR', 'IE', 'IL', 'IT', 'LU', 'NL', 'NO', 'NZ', 'PT', 'SE', 'US',
+    'JP', 'AD', 'IS', 'LI', 'MC', 'SG', 'AE'
+  ]);
+
+  const nav = performance.getEntriesByType?.('navigation')[0];
+  const country = nav?.serverTiming?.find(t => t.name === 'country')?.description?.toUpperCase();
+  const useEthical = !!country && !CARBON_COUNTRIES.has(country);
+
+  const container = document.getElementById('githack-ad');
+
+  const preconnect = href => {
+    const link = document.createElement('link');
+    link.rel = 'preconnect';
+    link.href = href;
+    document.head.appendChild(link);
+  };
+
+  const script = src => {
+    const el = document.createElement('script');
+    el.async = true;
+    el.src = src;
+    return el;
+  };
+
+  if (useEthical) {
+    preconnect('https://server.ethicalads.io');
+    const ad = document.createElement('div');
+    ad.id = `githack-${location.pathname === '/' ? 'index' : 'other'}-ad`;
+    ad.className = 'ad flat adaptive horizontal';
+    ad.dataset.eaPublisher = 'githackcom';
+    ad.dataset.eaType = 'image';
+    ad.dataset.eaVerbosity = 'quiet';
+    ad.dataset.eaCampaignTypes = '';
+    container.append(ad, script('https://media.ethicalads.io/media/client/ethicalads.min.js'));
+  } else {
+    container.classList.add('cb');
+    preconnect('https://srv.carbonads.net');
+    const carbon = script('//cdn.carbonads.com/carbon.js?serve=CEADPK3U&placement=rawgithackcom&format=responsive');
+    carbon.id = '_carbonads_js';
+    container.append(carbon);
+  }
+})();
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;7c705aceb32f4882915d8cc8e51a8000&quot;}"></script>
+
+
+<main class="bd">
+  <div class="content">
+
+
+<style>
+.phishing { text-align: center; }
+.phishing .actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  margin-top: 1em;
+}
+.phishing .url-action-button {
+  background: var(--color-error);
+  color: #fff;
+  border: none;
+}
+
+.phishing .url-action-button:hover {
+  background: var(--color-error);
+  opacity: 0.85;
+}
+.phishing .hint {
+  color: var(--color-text-muted);
+  font-size: .85em;
+  margin-top: 1.5em;
+}
+</style>
+
+<p class="hero">
+  <strong>One more step</strong>
+  <span class="desc">
+    This HTML page is hosted on <a href="https://raw.githubusercontent.com/LY20061028/mengchong-english-park/main/dist/index.html" target="_blank" rel="noopener">raw.githubusercontent.com</a> and proxied as-is.<br>
+    rawgit.hack does not review third-party content.
+  </span>
+</p>
+
+<div class="phishing">
+  <label for="phish-dest">You're going to open:</label>
+  <input readonly="" class="url" id="phish-dest" value="https://rawcdn.githack.com/LY20061028/mengchong-english-park/main/dist/index.html">
+  <div class="actions">
+    <form method="POST" action="">
+      <button type="submit" class="url-action-button">Open the page</button>
+    </form>
+    <a href="/">Go to homepage</a>
+  </div>
+  <p class="hint">
+    Not sure about the source? Avoid entering passwords, personal details, or payment information on the page.
+  </p>
+</div>
+
+  </div>
+</main>
+
+<footer class="ft">
+  <p>
+    © <strong>2013 — 2026</strong> Pavel Puchkin
+    <br>
+    <a href="http://thenounproject.com/noun/sushi/#icon-No14497">Sushi icon</a> designed by <a href="http://thenounproject.com/lnakanishi">Linda Yuki Nakanishi</a> from The Noun Project.
+  </p>
+</footer>
+
+
+
+
+</body></html>
