@@ -21,17 +21,24 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for U in \
-            "https://sjeqv-180-184-45-95.free.pinggy.net/static_v7.zip" \
-            "https://ypusv-180-184-45-95.run.pinggy-free.link/static_v7.zip"; do
-            echo "Trying $U"
-            if curl -fL --connect-timeout 15 --max-time 120 -o /tmp/static_v7.zip "$U"; then
-              ls -lh /tmp/static_v7.zip
-              unzip -t /tmp/static_v7.zip > /dev/null
-              echo OK; exit 0
-            fi
+          URLS=(
+            "https://pokij-101-126-48-137.free.pinggy.net/static_v7.zip"
+            "https://neqxq-101-126-48-137.run.pinggy-free.link/static_v7.zip"
+          )
+          ok=0
+          for attempt in 1 2 3 4; do
+            for U in "${URLS[@]}"; do
+              echo "Attempt $attempt: $U"
+              if curl -fL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" --connect-timeout 10 --max-time 90 -o /tmp/static_v7.zip "$U"; then
+                if unzip -t /tmp/static_v7.zip > /dev/null 2>&1; then
+                  ls -lh /tmp/static_v7.zip
+                  ok=1; break 2
+                fi
+              fi
+              sleep 3
+            done
           done
-          echo "Download failed" && exit 1
+          [ "$ok" = "1" ] || (echo "Download failed" && exit 1)
 
       - name: Replace dist and commit to main
         shell: bash
@@ -43,7 +50,6 @@ jobs:
           mkdir -p dist
           unzip -q /tmp/static_v7.zip -d dist
           touch dist/.nojekyll
-          ls -la dist | head -20
           du -sh dist
           git add -A dist
           git commit -m "Optimize static assets and loading speed (v7) [skip ci]" || echo "no dist changes"
