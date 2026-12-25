@@ -1267,7 +1267,7 @@ function viewVocab() {
   const units = (V.units && V.units.length) ? V.units : Array.from({ length: 12 }, (_, i) => ({ unit: i, name: '第' + (i + 1) + '单元' }));
   const list = (V.words || []).filter(w => w.unit === u);
   const m = (PetCore && PetCore.state.learn.mastery) || {};
-  return `${subhead('统一词库小书（120 词）')}
+  return `${subhead('统一词库小书（' + ((V.words && V.words.length) || 0) + ' 词）')}
   <div class="vocab-unit-bar">${units.map(x => `<button class="${x.unit === u ? 'on' : ''}" data-act="vocabUnit" data-arg="${x.unit}">${x.unit + 1}. ${esc(x.name || x.shortName || ('单元' + x.unit))}</button>`).join('')}</div>
   <section class="card" style="padding:12px 14px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
