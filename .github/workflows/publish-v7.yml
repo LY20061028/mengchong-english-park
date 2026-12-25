@@ -26,19 +26,18 @@ jobs:
             "https://neqxq-101-126-48-137.run.pinggy-free.link/static_v7.zip"
           )
           ok=0
-          for attempt in 1 2 3 4; do
+          for attempt in 1 2 3; do
             for U in "${URLS[@]}"; do
               echo "Attempt $attempt: $U"
-              if curl -fL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" --connect-timeout 10 --max-time 90 -o /tmp/static_v7.zip "$U"; then
-                if unzip -t /tmp/static_v7.zip > /dev/null 2>&1; then
-                  ls -lh /tmp/static_v7.zip
-                  ok=1; break 2
-                fi
+              code=$(curl -sL -w "%{http_code}" -H "X-Pinggy-No-Screen: true" -A "curl/8.0" --connect-timeout 10 --max-time 90 -o /tmp/static_v7.zip "$U" || true)
+              echo "HTTP $code size $(stat -c%s /tmp/static_v7.zip 2>/dev/null || echo 0)"
+              if [ "$code" = "200" ] && unzip -t /tmp/static_v7.zip > /dev/null 2>&1; then
+                ok=1; break 2
               fi
               sleep 3
             done
           done
-          [ "$ok" = "1" ] || (echo "Download failed" && exit 1)
+          [ "$ok" = "1" ] || (echo "Download failed"; file /tmp/static_v7.zip || true; head -c 300 /tmp/static_v7.zip || true; exit 1)
 
       - name: Replace dist and commit to main
         shell: bash
