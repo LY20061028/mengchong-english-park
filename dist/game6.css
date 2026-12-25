@@ -39,7 +39,7 @@
 #gameRoot .hall button:nth-of-type(n+5){top:77.22%;height:21.22%}
 #gameRoot .hall button:is(:hover,:focus-visible,:active){outline:3px solid #ffad56;outline-offset:0;transform:none}
 #gameRoot .hall button:active{background:#ffffff55}
-#gameRoot:not(.home){background:linear-gradient(#fff9f0bd,#fff9f0de),url(art/bg_me.png) center/cover}
+#gameRoot:not(.home){background:linear-gradient(#fff9f0bd,#fff9f0de),url(art/bg_me.jpg) center/cover}
 #gameRoot .pet{height:145px;object-fit:contain}
 #gameRoot .grid{position:relative;gap:16%}
 #gameRoot .grid button{padding:4px;font-size:16px;height:58px}
@@ -53,7 +53,7 @@
 #gameRoot nav button{padding:8px}
 #gameRoot #msg{margin:10px auto}
 
-#gameRoot:not(.home){color:#573525;background:linear-gradient(#fff7ee54,#fff7ee33),url(art/bg_me.png) center top/100% 100% no-repeat,#fff8ef;min-height:calc(100dvh - 60px);padding:14px clamp(10px,3.6vw,18px) 22px;font-family:"Microsoft YaHei",system-ui,sans-serif}
+#gameRoot:not(.home){color:#573525;background:linear-gradient(#fff7ee54,#fff7ee33),url(art/bg_me.jpg) center top/100% 100% no-repeat,#fff8ef;min-height:calc(100dvh - 60px);padding:14px clamp(10px,3.6vw,18px) 22px;font-family:"Microsoft YaHei",system-ui,sans-serif}
 #gameRoot:not(.home) button,#gameDlg button,#gameRoot select{font-family:inherit;background:linear-gradient(#fff,#fff8ef);border:2px solid white;box-shadow:0 0 0 1px #edcbb2,0 4px 0 #e7bba0,0 7px 10px #a6673921;color:#924421;transition:filter .12s}
 #gameRoot:not(.home) button:enabled:hover,#gameDlg button:hover{filter:brightness(1.045) saturate(1.2)}
 #gameRoot:not(.home) button:disabled{opacity:.78}
@@ -203,8 +203,8 @@
 #gameDlg .closePause{position:absolute;inset:6px 6px auto auto;min-width:48px;min-height:48px;width:48px;height:48px;padding:0}
 #gameDlg .closePause .vicon{margin:0}
 #gameRoot .countdown{display:flex;gap:2px;align-items:center}
-#gameRoot.game2,#gameRoot.game5{background-image:linear-gradient(#fffcf326,#fff6e82e),url(art/bg_shop.png)}
-#gameRoot.game0,#gameRoot.game1,#gameRoot.result{background-image:linear-gradient(#fffbf525,#fff9f015),url(art/bg_home.png)}
+#gameRoot.game2,#gameRoot.game5{background-image:linear-gradient(#fffcf326,#fff6e82e),url(art/bg_shop.jpg)}
+#gameRoot.game0,#gameRoot.game1,#gameRoot.result{background-image:linear-gradient(#fffbf525,#fff9f015),url(art/bg_home.jpg)}
 #gameRoot .emptyState img,#gameRoot .awardPet{width:135px;height:135px;object-fit:contain}
 #gameRoot .awardPet{background:url(art/pet_fengfeng.png) center/contain no-repeat;margin:0 auto}
 #gameRoot.menu article:has(.pet),#gameRoot .celebration,#gameRoot.playing article{position:relative}

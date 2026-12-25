@@ -163,7 +163,18 @@
     return chain.then(function () { outbox = next; saveOutbox(); });
   }
 
+  function isStaticOnlyHost() {
+    var hn = (typeof location !== 'undefined' && location.hostname) || '';
+    return location.protocol === 'file:' || /(^|\.)github\.io$/.test(hn);
+  }
+
   function checkBackend() {
+    if (isStaticOnlyHost()) {
+      backend.online = false; backend.checked = true;
+      backend.aiLabel = '在线演示版 · 本地受控语伴模式';
+      emitChange('backend');
+      return Promise.resolve(backend);
+    }
     return apiFetch('/api/health', { timeoutMs: 3500 })
       .then(function (h) {
         backend.online = true; backend.checked = true;
@@ -184,6 +195,7 @@
   }
 
   function apiBaseInfo() {
+    if (isStaticOnlyHost()) return Promise.resolve(null);
     return apiFetch('/api/server-info', { timeoutMs: 3000 })
       .then(function (info) { backend.serverInfo = info; return info; })
       .catch(function () { return null; });
