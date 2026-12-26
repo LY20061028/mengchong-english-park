@@ -1,0 +1,171 @@
+﻿id,word,meaning,emoji,phonetic,pos,grade,unit,unit_name,pep_ref,example
+W0001,apple,苹果,🍎,/ˈæp.əl/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,I like apples.
+W0002,banana,香蕉,🍌,/bəˈnɑː.nə/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,I like bananas.
+W0003,grape,葡萄,🍇,/ɡreɪp/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,I like grapes.
+W0004,pear,梨,🍐,/peər/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,This is a pear.
+W0005,orange,橙子；橙色,🍊,/ˈɒr.ɪndʒ/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,It is an orange.
+W0006,peach,桃子,🍑,/piːtʃ/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,The peach is sweet.
+W0007,lemon,柠檬,🍋,/ˈlem.ən/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,The lemon is yellow.
+W0008,melon,甜瓜,🍈,/ˈmel.ən/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,I like melon.
+W0009,cherry,樱桃,🍒,/ˈtʃer.i/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,This cherry is red.
+W0010,kiwi,猕猴桃,🥝,/ˈkiː.wi/,n.,1,0,水果乐园,人教PEP 三年级下册 Unit 5 Do you like pears? / 一年级主题水果词,I like kiwi.
+W0101,cat,猫,🐱,/kæt/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,It is a cat.
+W0102,dog,狗,🐶,/dɒɡ/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,I like dogs.
+W0103,pig,猪,🐷,/pɪɡ/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,The pig is big.
+W0104,duck,鸭子,🦆,/dʌk/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,The duck can swim.
+W0105,cow,牛,🐮,/kaʊ/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,The cow is big.
+W0106,fish,鱼,🐟,/fɪʃ/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,The fish can swim.
+W0107,bird,鸟,🐦,/bɜːd/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,The bird can fly.
+W0108,bear,熊,🐻,/beər/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,Look at the bear.
+W0109,lion,狮子,🦁,/ˈlaɪ.ən/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,The lion is big.
+W0110,fox,狐狸,🦊,/fɒks/,n.,1,1,动物伙伴,人教PEP 三年级上册 Unit 4 We love animals,It is a fox.
+W0201,pen,钢笔,🖊️,/pen/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),I have a pen.
+W0202,pencil,铅笔,✏️,/ˈpen.səl/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),This is my pencil.
+W0203,ruler,尺子,📏,/ˈruː.lər/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),I have a ruler.
+W0204,eraser,橡皮,🧽,/ɪˈreɪ.zər/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),This is an eraser.
+W0205,book,书,📕,/bʊk/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),Open your book.
+W0206,bag,书包,🎒,/bæɡ/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),This is my bag.
+W0207,crayon,蜡笔,🖍️,/ˈkreɪ.ɒn/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),The crayon is red.
+W0208,desk,书桌,🪑,/desk/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),The book is on the desk.
+W0209,chair,椅子,🪑,/tʃeər/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),Sit on the chair.
+W0210,schoolbag,书包,🎒,/ˈskuːl.bæɡ/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),I have a schoolbag.
+W0301,red,红色,🟥,/red/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The apple is red.
+W0302,blue,蓝色,🟦,/bluː/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The sky is blue.
+W0303,yellow,黄色,🟨,/ˈjel.əʊ/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The lemon is yellow.
+W0304,green,绿色,🟩,/ɡriːn/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The pear is green.
+W0305,pink,粉色,🌸,/pɪŋk/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The peach is pink.
+W0306,purple,紫色,🟪,/ˈpɜː.pəl/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The grape is purple.
+W0307,white,白色,⬜,/waɪt/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,It is white.
+W0308,black,黑色,⬛,/blæk/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,It is black.
+W0309,brown,棕色,🟫,/braʊn/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,The bear is brown.
+W0310,grey,灰色,⬜,/ɡreɪ/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,It is grey.
+W0401,one,一,1️⃣,/wʌn/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I have one apple.
+W0402,two,二,2️⃣,/tuː/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I have two hands.
+W0403,three,三,3️⃣,/θriː/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),Three little cats.
+W0404,four,四,4️⃣,/fɔːr/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I see four dogs.
+W0405,five,五,5️⃣,/faɪv/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),Five red apples.
+W0406,six,六,6️⃣,/sɪks/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I am six years old.
+W0407,seven,七,7️⃣,/ˈsev.ən/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),Seven yellow bananas.
+W0408,eight,八,8️⃣,/eɪt/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I am eight years old.
+W0409,nine,九,9️⃣,/naɪn/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),Nine little birds.
+W0410,ten,十,🔟,/ten/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),Ten green grapes.
+W0501,head,头,🗣️,/hed/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my head.
+W0502,ear,耳朵,👂,/ɪər/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,I have two ears.
+W0503,eye,眼睛,👁️,/aɪ/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,Close your eyes.
+W0504,nose,鼻子,👃,/nəʊz/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my nose.
+W0505,mouth,嘴巴,👄,/maʊθ/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,Open your mouth.
+W0506,face,脸,😊,/feɪs/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,Wash your face.
+W0507,hand,手,✋,/hænd/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,Clap your hands.
+W0508,arm,胳膊,💪,/ɑːm/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,Raise your arm.
+W0509,leg,腿,🦵,/leɡ/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,My leg is long.
+W0510,foot,脚,🦶,/fʊt/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,Stamp your foot.
+W0601,family,家庭,👨‍👩‍👧,/ˈfæm.ə.li/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,I love my family.
+W0602,father,爸爸,👨,/ˈfɑː.ðər/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,This is my father.
+W0603,mother,妈妈,👩,/ˈmʌð.ər/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,This is my mother.
+W0604,brother,哥哥；弟弟,👦,/ˈbrʌð.ər/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,He is my brother.
+W0605,sister,姐姐；妹妹,👧,/ˈsɪs.tər/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,She is my sister.
+W0606,grandpa,爷爷；外公,👴,/ˈɡræn.pɑː/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,My grandpa is kind.
+W0607,grandma,奶奶；外婆,👵,/ˈɡræn.mɑː/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,I love my grandma.
+W0608,uncle,叔叔；舅舅,👨‍🦱,/ˈʌŋ.kəl/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,This is my uncle.
+W0609,aunt,姑姑；阿姨,👩‍🦱,/ɑːnt/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,This is my aunt.
+W0610,me,我,🙋,/miː/,pron.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,Look at me.
+W0701,ball,球,⚽,/bɔːl/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,This is my ball.
+W0702,kite,风筝,🪁,/kaɪt/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,The kite is in the sky.
+W0703,doll,玩偶,🪆,/dɒl/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,I have a doll.
+W0704,car,小汽车,🚗,/kɑːr/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,Where is my car?
+W0705,boat,小船,⛵,/bəʊt/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,The boat is on the water.
+W0706,plane,飞机,✈️,/pleɪn/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,The plane is white.
+W0707,balloon,气球,🎈,/bəˈluːn/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,The balloon is red.
+W0708,robot,机器人,🤖,/ˈrəʊ.bɒt/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,The robot can walk.
+W0709,toy,玩具,🧸,/tɔɪ/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,This toy is for you.
+W0710,box,盒子,📦,/bɒks/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,The ball is in the box.
+W0801,bread,面包,🍞,/bred/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I like bread.
+W0802,cake,蛋糕,🍰,/keɪk/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,Have some cake.
+W0803,rice,米饭,🍚,/raɪs/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I eat rice.
+W0804,egg,鸡蛋,🥚,/eɡ/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I have an egg.
+W0805,milk,牛奶,🥛,/mɪlk/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,Drink some milk.
+W0806,juice,果汁,🧃,/dʒuːs/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I like orange juice.
+W0807,water,水,💧,/ˈwɔː.tər/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,Drink some water.
+W0808,tea,茶,🍵,/tiː/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,This tea is nice.
+W0809,sandwich,三明治,🥪,/ˈsæn.wɪdʒ/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I like sandwiches.
+W0810,cookie,饼干,🍪,/ˈkʊk.i/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,The cookie is sweet.
+W0901,panda,熊猫,🐼,/ˈpæn.də/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The panda is cute.
+W0902,tiger,老虎,🐯,/ˈtaɪ.ɡər/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The tiger is big.
+W0903,elephant,大象,🐘,/ˈel.ɪ.fənt/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The elephant is big.
+W0904,monkey,猴子,🐵,/ˈmʌŋ.ki/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The monkey is funny.
+W0905,rabbit,兔子,🐰,/ˈræb.ɪt/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The rabbit can jump.
+W0906,zebra,斑马,🦓,/ˈzeb.rə/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,Look at the zebra.
+W0907,giraffe,长颈鹿,🦒,/dʒəˈrɑːf/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The giraffe is tall.
+W0908,snake,蛇,🐍,/sneɪk/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The snake is long.
+W0909,horse,马,🐴,/hɔːs/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The horse can run.
+W0910,sheep,绵羊,🐑,/ʃiːp/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,The sheep is white.
+W1001,run,跑,🏃,/rʌn/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can run fast.
+W1002,jump,跳,🦘,/dʒʌmp/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,Rabbits can jump.
+W1003,swim,游泳,🏊,/swɪm/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,Fish can swim.
+W1004,sing,唱歌,🎤,/sɪŋ/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can sing a song.
+W1005,dance,跳舞,💃,/dɑːns/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,Let us dance together.
+W1006,read,读,📖,/riːd/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I like to read.
+W1007,write,写,✍️,/raɪt/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can write letters.
+W1008,draw,画画,🎨,/drɔː/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can draw a cat.
+W1009,eat,吃,🍽️,/iːt/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,Let us eat apples.
+W1010,drink,喝,🥤,/drɪŋk/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,Drink some water.
+W1101,happy,开心的,😄,/ˈhæp.i/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),I am very happy.
+W1102,sad,难过的,😢,/sæd/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),Do not be sad.
+W1103,big,大的,🐘,/bɪɡ/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The elephant is big.
+W1104,small,小的,🐭,/smɔːl/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The bird is small.
+W1105,tall,高的,🦒,/tɔːl/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The giraffe is tall.
+W1106,short,矮的；短的,📏,/ʃɔːt/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The pencil is short.
+W1107,long,长的,🐍,/lɒŋ/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The ruler is long.
+W1108,fast,快的,⚡,/fɑːst/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The horse is fast.
+W1109,cute,可爱的,🥰,/kjuːt/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),The panda is cute.
+W1110,nice,美好的,👍,/naɪs/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),You are very nice.
+W0211,notebook,笔记本,📓,/ˈnəʊt.bʊk/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),This is my notebook.
+W0212,paper,纸,📄,/ˈpeɪ.pər/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),I have some paper.
+W0213,scissors,剪刀,✂️,/ˈsɪz.ərz/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),I have scissors.
+W0214,marker,马克笔,🖌️,/ˈmɑː.kər/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),This is my marker.
+W0215,glue,胶水,🧴,/ɡluː/,n.,1,2,文具天地,人教PEP 三年级上册 Unit 1 Hello! (学习用品),I have some glue.
+W0311,golden,金色的,🌟,/ˈɡəʊl.dən/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,It is golden.
+W0312,silver,银色的,🥈,/ˈsɪl.vər/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,It is silver.
+W0313,colour,颜色,🎨,/ˈkʌl.ər/,n.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,What colour is it?
+W0314,rainbow,彩虹,🌈,/ˈreɪn.bəʊ/,n.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,I like the rainbow.
+W0315,colorful,多彩的,✨,/ˈkʌl.ər.fəl/,adj.,1,3,缤纷颜色,人教PEP 三年级上册 Unit 2 Colours,It is colorful.
+W0411,eleven,十一,1️⃣1️⃣,/ɪˈlev.ən/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I see eleven.
+W0412,twelve,十二,1️⃣2️⃣,/twelv/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I see twelve.
+W0413,thirteen,十三,1️⃣3️⃣,/ˌθɜːˈtiːn/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I see thirteen.
+W0414,fourteen,十四,1️⃣4️⃣,/ˌfɔːˈtiːn/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I see fourteen.
+W0415,fifteen,十五,1️⃣5️⃣,/ˌfɪfˈtiːn/,num.,1,4,数字宝宝,人教PEP 三年级上册 Unit 6 Happy birthday! (数字),I see fifteen.
+W0511,body,身体,🧍,/ˈbɒd.i/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my body.
+W0512,hair,头发,💇,/heər/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my hair.
+W0513,finger,手指,👆,/ˈfɪŋ.ɡər/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my finger.
+W0514,tooth,牙齿,🦷,/tuːθ/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my tooth.
+W0515,neck,脖子,🧣,/nek/,n.,2,5,我的身体,人教PEP 三年级上册 Unit 3 Look at me!,This is my neck.
+W0611,baby,婴儿,👶,/ˈbeɪ.bi/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,This is my baby.
+W0612,cousin,表（堂）兄弟姐妹,🧒,/ˈkʌz.ən/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,This is my cousin.
+W0613,friend,朋友,🤝,/frend/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,She is my friend.
+W0614,kid,孩子,🧑,/kɪd/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,I am a kid.
+W0615,guest,客人,🛋️,/ɡest/,n.,2,6,我的家庭,人教PEP 三年级下册 Unit 2 My family,He is my guest.
+W0711,cap,帽子,🧢,/kæp/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,This is my cap.
+W0712,map,地图,🗺️,/mæp/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,This is my map.
+W0713,train,火车,🚂,/treɪn/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,I have a train.
+W0714,bike,自行车,🚲,/baɪk/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,This is my bike.
+W0715,puzzle,拼图,🧩,/ˈpʌz.əl/,n.,2,7,玩具与物品,人教PEP 三年级下册 Unit 4 Where is my car?,I have a puzzle.
+W0811,noodles,面条,🍜,/ˈnuː.dəlz/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I would like some noodles.
+W0812,hamburger,汉堡包,🍔,/ˈhæm.bɜː.ɡər/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I would like a hamburger.
+W0813,salad,沙拉,🥗,/ˈsæl.əd/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I would like some salad.
+W0814,soup,汤,🍲,/suːp/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I would like some soup.
+W0815,fruit,水果,🍓,/fruːt/,n.,3,8,美食与饮品,人教PEP 三年级上册 Unit 5 Let's eat!,I would like some fruit.
+W0911,deer,鹿,🦌,/dɪər/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,Look at the deer.
+W0912,kangaroo,袋鼠,🦘,/ˌkæŋ.ɡəˈruː/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,Look at the kangaroo.
+W0913,hippo,河马,🦛,/ˈhɪp.əʊ/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,Look at the hippo.
+W0914,camel,骆驼,🐪,/ˈkæm.əl/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,Look at the camel.
+W0915,koala,考拉,🐨,/kəʊˈɑː.lə/,n.,3,9,动物世界,人教PEP 三年级下册 Unit 3 At the zoo,Look at the koala.
+W1011,fly,飞,🦅,/flaɪ/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can fly.
+W1012,climb,爬,🧗,/klaɪm/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can climb.
+W1013,play,玩,⚽,/pleɪ/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can play.
+W1014,walk,走路,🚶,/wɔːk/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can walk.
+W1015,sleep,睡觉,😴,/sliːp/,v.,2,10,快乐动作,人教PEP / 新起点二年级动作主题词,I can sleep.
+W1111,strong,强壮的,💪,/strɒŋ/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),It is strong.
+W1112,slow,慢的,🐢,/sləʊ/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),It is slow.
+W1113,quiet,安静的,🤫,/ˈkwaɪ.ət/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),It is quiet.
+W1114,shy,害羞的,🙈,/ʃaɪ/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),I am shy.
+W1115,kind,友善的,💗,/kaɪnd/,adj.,3,11,可爱形容词,人教PEP 三年级下册 Unit 3 At the zoo (形容词),She is kind.

@@ -1,0 +1,210 @@
+/* 萌宠英语乐园 · 移动端适配与无障碍热区（码工 C 刘云）
+ * 目标机型与容器：iOS Safari / Android Chrome 近两个主版本、微信/QQ WebView、320~430px 宽度、横屏与平板桌面、安全区刘海与底部横条。
+ * 约束：不改变 A 的游戏大厅百分比坐标层与 svg 连线坐标（保持 72px 行距）。
+ */
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+#app, #gameRoot {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 100vh 之后补 100dvh，缓解 iOS 地址栏伸缩造成的底部遮挡 */
+#app, #app.onboarding { min-height: 100vh; min-height: 100dvh; }
+#app { padding-bottom: calc(88px + var(--sab)); }
+
+.tabbar {
+  bottom: calc(8px + var(--sab));
+  max-width: calc(460px - 16px);
+}
+
+/* 输入框 16px 起步，避免 iOS Safari 聚焦自动放大 */
+input, select, textarea, .chat-compose input, #obName {
+  font-size: 16px !important;
+}
+.ob-input input, .chat-compose input { font-size: 16px; }
+#gameRoot select { font-size: 16px; min-height: 48px; }
+
+/* 主要可点控件 ≥ 48×48 */
+.icon-btn { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+.limit-pill { min-height: 48px; height: auto; padding: 0 18px; }
+.btn { min-height: 48px; }
+.btn-primary { min-height: 52px; }
+
+/* 游戏页底部安全区与触控高度 */
+#gameRoot { padding-bottom: calc(86px + var(--sab)); }
+#gameRoot button { touch-action: manipulation; }
+#gameRoot header button { min-height: 48px; min-width: 84px; }
+#gameRoot:not(.home) header { margin-top: var(--sat); }
+
+/* 聊天页 */
+.chat-head { align-items: center; gap: 8px; }
+.chat-head .ch-title { min-width: 0; flex: 1; }
+.chat-head .ch-title p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-scroll {
+  min-height: calc(100vh - 306px);
+  min-height: calc(100dvh - 306px);
+  padding-bottom: 6px;
+}
+.chat-compose {
+  border-radius: 28px;
+  padding: 4px 4px 4px 12px;
+  gap: 6px;
+  max-width: 100%;
+}
+.chat-compose input {
+  height: 48px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.chat-compose .mic-btn,
+.chat-compose .send-btn {
+  width: 48px; height: 48px;
+  min-width: 48px; min-height: 48px;
+  flex: none;
+}
+.chat-compose .mic-btn.recording {
+  background: #FF5A5F; color: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 90, 95, .2);
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 90, 95, .22); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 90, 95, .08); }
+}
+.chat-chip {
+  position: relative;
+  min-height: 40px;
+  padding: 0 12px;
+}
+.chat-chip::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: -4px; bottom: -4px;
+}
+.mic-hint {
+  font-size: 12px; line-height: 1.45; color: #7A6A5E;
+  min-height: 18px; padding: 2px 4px 0;
+  word-break: break-word;
+}
+
+.bubble {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  position: relative;
+}
+.bubble .en { overflow-wrap: anywhere; word-break: break-word; }
+.b-speak {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 6px; margin-top: 4px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.72); color: #E26D3D;
+  font-size: 16px; vertical-align: middle; position: relative;
+}
+.b-speak::after {
+  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+}
+.b-note {
+  display: block; font-size: 11px; color: #A68A75; margin-top: 4px;
+}
+
+/* 复习与考试两列防溢出 */
+.review-opts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.review-opts button { min-height: 52px; word-break: break-word; padding: 8px; }
+
+/* 开关触控热区扩展到 48px */
+.switch { position: relative; }
+.switch::after { content: ""; position: absolute; inset: -10px -6px; }
+
+/* 码工 C 服务面板与词库小书 */
+.core-status-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin: 10px 0; }
+.core-stat { background: #F8F5F0; border-radius: 12px; padding: 10px; font-size: 12px; color: #6B5B4F; min-width: 0; }
+.core-stat b { display: block; font-size: 18px; color: #3D2E24; margin-top: 3px; word-break: break-all; }
+.core-ops { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin-top: 10px; }
+.core-ops button { min-height: 48px; border-radius: 14px; font-size: 14px; font-weight: 700; background: #FFF3E9; color: #A8532B; padding: 8px; }
+.core-ops button.primary { background: linear-gradient(180deg,#FF9D72,#FF7A4A); color: #fff; }
+.core-hint { font-size: 12px; color: #8B8077; line-height: 1.55; margin-top: 8px; word-break: break-word; }
+.core-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: #bbb; }
+.core-dot.ok { background: #3CC46B; }
+.core-dot.off { background: #F2A33A; }
+
+.vocab-unit-bar { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px; -webkit-overflow-scrolling: touch; }
+.vocab-unit-bar button {
+  flex: 0 0 auto; min-height: 48px; padding: 6px 12px; border-radius: 14px;
+  background: #fff; color: #5B4A3E; font-size: 13px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+.vocab-unit-bar button.on { background: linear-gradient(180deg,#FF9D72,#FF7A4A); color: #fff; }
+.vocab-card {
+  display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px;
+  padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(120,80,40,.06); min-width: 0;
+}
+.vocab-emo { font-size: 30px; flex: none; width: 40px; text-align: center; }
+.vocab-info { flex: 1; min-width: 0; }
+.vocab-info b { font-size: 17px; color: #3D2E24; display: block; overflow-wrap: anywhere; }
+.vocab-info span { font-size: 12px; color: #8B8077; display: block; margin-top: 2px; }
+.vocab-speak {
+  width: 48px; height: 48px; flex: none; border-radius: 50%;
+  background: #EAF6FF; color: #2C7BB6; font-size: 20px; display: grid; place-items: center;
+}
+
+/* 320px 超窄屏兜底 */
+@media (max-width: 350px) {
+  #app { padding-left: 10px; padding-right: 10px; }
+  .chat-compose { padding-left: 8px; gap: 4px; }
+  .chat-compose .mic-btn, .chat-compose .send-btn { width: 48px; height: 48px; }
+  .chat-chip { font-size: 11px; padding: 0 9px; }
+  #gameRoot { padding-left: 8px; padding-right: 8px; }
+  #gameRoot .keys { gap: 5px; }
+  #gameRoot .keys button { padding: 6px 2px; font-size: 14px; }
+  #gameRoot .row { flex-wrap: wrap; }
+  #gameRoot .row button { flex: 1 1 100%; width: 100%; }
+  .core-ops, .core-status-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* 横屏手机（高度较小，如 812×375 / 844×390）：保证内容可滚动且控制区可达 */
+@media (orientation: landscape) and (max-height: 520px) {
+  #app { padding-top: 8px; padding-bottom: calc(74px + var(--sab)); }
+  .tabbar { height: 54px; }
+  .chat-head .ch-title p { display: none; }
+  .chat-scroll { min-height: 100px; }
+  .chat-chips { flex-wrap: nowrap; overflow-x: auto; }
+  #gameRoot { padding-top: 6px; padding-bottom: calc(70px + var(--sab)); }
+  #gameRoot .guide { margin: 4px 0; }
+  #gameRoot .guide img { width: 44px !important; }
+  #gameRoot .pet { max-height: 110px; object-fit: contain; }
+  #gameRoot .keys { gap: 5px; margin: 6px 0; }
+  #gameRoot .keys button { min-height: 44px; }
+  #gameRoot canvas { max-width: 180px; height: auto; display: block; margin: 0 auto; }
+}
+
+@media (min-width: 768px) {
+  #gameRoot { max-width: 560px; }
+  #app { max-width: 480px; }
+  .tabbar { max-width: 448px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-compose .mic-btn.recording { animation: none; }
+}
