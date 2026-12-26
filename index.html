@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萌宠英语乐园</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="game6.css?v=9">
+<link rel="stylesheet" href="mobile.css?v=9">
+</head>
+<body>
+<!-- 07-05 首屏骨架屏 -->
+<div id="skeleton" aria-hidden="true">
+  <div class="sk-wrap">
+    <div class="sk sk-bar"></div>
+    <div class="sk sk-title"></div>
+    <div class="sk-loading">小伙伴正在赶来…</div>
+    <div class="sk sk-pet"></div>
+    <div class="sk sk-line"></div>
+    <div class="sk-mini"><div class="sk"></div><div class="sk"></div></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+<div id="app"></div>
+
+<!-- 游戏页（码工B 集成 · V5 六款游戏）挂载点：game.js 会在这里渲染 -->
+<main id="gameRoot" hidden></main>
+<dialog id="gameDlg"><button class="closePause" aria-label="关闭弹窗并继续游戏" onclick="resume()"></button><img class="pausePet" alt="" src="art/pet_manman.png" loading="lazy" decoding="async"><h3>结束本局，回到大厅？</h3><p>本局不会结算奖励。</p><button class="hot" onclick="resume()">继续玩</button> <button onclick="dlg.close();home()">返回大厅</button></dialog>
+
+<!-- 底部固定导航（唯一，四项顺序不可变） -->
+<nav id="tabbar" class="tabbar" aria-label="主导航" hidden></nav>
+
+<!-- 5-04 半屏弹层 / 通用弹窗 -->
+<div id="sheetMask" class="sheet-mask" hidden></div>
+<div id="modal" class="modal-mask" hidden></div>
+
+<!-- 07-02 断网页（全局异常） -->
+<div id="offline" class="offline-mask" hidden>
+  <img class="off-img" src="assets/pets/cat.png" alt="小伙伴" loading="lazy" decoding="async">
+  <h2>网络走丢了，检查一下再试</h2>
+  <button class="btn btn-primary" data-act="offlineRetry">重试</button>
+  <button class="btn btn-link" data-act="offlinePlay">先玩离线关卡 ›</button>
+</div>
+
+<script src="audio.js" defer></script>
+<script src="ink.js" defer></script>
+<script src="icons.js" defer></script>
+<!-- 码工 C：统一词库、公共规则、受控 AI 核心、语音与前端桥接（须在 app.js 之前加载以先注册公共结算） -->
+<script src="js/vocab-data.js?v=9" defer></script>
+<script src="js/rules.js?v=9" defer></script>
+<script src="js/ai-core.js?v=9" defer></script>
+<script src="js/speech.js?v=9" defer></script>
+<script src="js/pet-core.js?v=9" defer></script>
+<script src="game.js?v=9" defer></script>
+<script src="app.js?v=9" defer></script>
+</body>
+</html>
