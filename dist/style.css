@@ -1169,15 +1169,15 @@ body > div[style*="sticky"]{display:none!important}
 .pet-box .acc-scarf{left:var(--neck-x);top:var(--neck-y);width:var(--neck-w);transform:translate(-50%,-35%);z-index:5}
 
 /* 每只宠物的头部/眼睛/脖子位置（相对 420×420 原图的百分比） */
-.pet-box.pet-cat{--head-x:45%;--hat-top:-3%;--hat-w:35%;--crown-top:-7%;--bow-x:58%;--bow-y:11%;--bow-w:20%;--eyes-x:45%;--eyes-y:29%;--eyes-w:25%;--neck-x:45%;--neck-y:48%;--neck-w:25%}
-.pet-box.pet-dog{--head-x:39%;--hat-top:-2%;--hat-w:38%;--crown-top:-6%;--bow-x:54%;--bow-y:16%;--bow-w:19%;--eyes-x:36%;--eyes-y:27%;--eyes-w:28%;--neck-x:38%;--neck-y:41%;--neck-w:29%}
-.pet-box.pet-panda{--head-x:38%;--hat-top:-1%;--hat-w:36%;--crown-top:-5%;--bow-x:52%;--bow-y:13%;--bow-w:18%;--eyes-x:36%;--eyes-y:30%;--eyes-w:27%;--neck-x:36%;--neck-y:46%;--neck-w:24%}
-.pet-box.pet-bunny{--head-x:43%;--hat-top:1%;--hat-w:34%;--crown-top:-3%;--bow-x:27%;--bow-y:17%;--bow-w:18%;--eyes-x:43%;--eyes-y:32%;--eyes-w:24%;--neck-x:43%;--neck-y:48%;--neck-w:22%}
-.pet-box.pet-sheep{--head-x:24%;--hat-top:2%;--hat-w:28%;--crown-top:-1%;--bow-x:37%;--bow-y:13%;--bow-w:14%;--eyes-x:24%;--eyes-y:32%;--eyes-w:23%;--neck-x:25%;--neck-y:44%;--neck-w:25%}
-.pet-box.pet-dragon{--head-x:36%;--hat-top:0%;--hat-w:29%;--crown-top:-4%;--bow-x:47%;--bow-y:11%;--bow-w:14%;--eyes-x:36%;--eyes-y:21%;--eyes-w:22%;--neck-x:36%;--neck-y:35%;--neck-w:19%}
-.pet-box.pet-tiger{--head-x:48%;--hat-top:-2%;--hat-w:40%;--crown-top:-6%;--bow-x:62%;--bow-y:9%;--bow-w:18%;--eyes-x:48%;--eyes-y:27%;--eyes-w:29%;--neck-x:48%;--neck-y:43%;--neck-w:27%}
-.pet-box.pet-turtle{--head-x:23%;--hat-top:3%;--hat-w:25%;--crown-top:1%;--bow-x:35%;--bow-y:13%;--bow-w:12%;--eyes-x:23%;--eyes-y:27%;--eyes-w:22%;--neck-x:27%;--neck-y:36%;--neck-w:20%}
-.pet-box.pet-phoenix{--head-x:45%;--hat-top:-3%;--hat-w:20%;--crown-top:-5%;--bow-x:51%;--bow-y:7%;--bow-w:11%;--eyes-x:45%;--eyes-y:12%;--eyes-w:13%;--neck-x:45%;--neck-y:21%;--neck-w:12%}
+.pet-box.pet-cat{--head-x:44%;--hat-top:-18.9%;--hat-w:48%;--crown-top:-13%;--bow-x:61.2%;--bow-y:14.8%;--bow-w:22%;--eyes-x:45%;--eyes-y:39.1%;--eyes-w:37%;--neck-x:47.7%;--neck-y:57.1%;--neck-w:49%}
+.pet-box.pet-dog{--head-x:48%;--hat-top:-21.2%;--hat-w:46%;--crown-top:-15.9%;--bow-x:62.1%;--bow-y:15.7%;--bow-w:21%;--eyes-x:48.9%;--eyes-y:32.7%;--eyes-w:35%;--neck-x:51.9%;--neck-y:52.2%;--neck-w:52%}
+.pet-box.pet-panda{--head-x:50%;--hat-top:-18.6%;--hat-w:50%;--crown-top:-11.1%;--bow-x:30.2%;--bow-y:18.9%;--bow-w:23%;--eyes-x:51%;--eyes-y:40.2%;--eyes-w:38%;--neck-x:51.8%;--neck-y:60.1%;--neck-w:46%}
+.pet-box.pet-bunny{--head-x:45%;--hat-top:2.2%;--hat-w:42%;--crown-top:7.4%;--bow-x:26.1%;--bow-y:35.6%;--bow-w:20%;--eyes-x:45.9%;--eyes-y:52.4%;--eyes-w:33%;--neck-x:48.3%;--neck-y:67%;--neck-w:43%}
+.pet-box.pet-sheep{--head-x:46%;--hat-top:-7.1%;--hat-w:40%;--crown-top:-2.5%;--bow-x:61%;--bow-y:21.5%;--bow-w:19%;--eyes-x:46.8%;--eyes-y:47.1%;--eyes-w:31%;--neck-x:48.3%;--neck-y:62%;--neck-w:43%}
+.pet-box.pet-dragon{--head-x:42%;--hat-top:-4.4%;--hat-w:38%;--crown-top:-6.4%;--bow-x:57%;--bow-y:19.5%;--bow-w:18%;--eyes-x:42.8%;--eyes-y:40.9%;--eyes-w:30%;--neck-x:45%;--neck-y:57%;--neck-w:40%}
+.pet-box.pet-tiger{--head-x:43%;--hat-top:-12.2%;--hat-w:46%;--crown-top:-9.9%;--bow-x:63.2%;--bow-y:19.8%;--bow-w:22%;--eyes-x:44%;--eyes-y:48.1%;--eyes-w:37%;--neck-x:46.7%;--neck-y:65.2%;--neck-w:49%}
+.pet-box.pet-turtle{--head-x:50%;--hat-top:-1.1%;--hat-w:33%;--crown-top:-1.5%;--bow-x:64.9%;--bow-y:23.3%;--bow-w:16%;--eyes-x:50.7%;--eyes-y:37.3%;--eyes-w:26%;--neck-x:52.6%;--neck-y:52.9%;--neck-w:34%}
+.pet-box.pet-phoenix{--head-x:50%;--hat-top:0.4%;--hat-w:23%;--crown-top:-0.9%;--bow-x:59.8%;--bow-y:13.1%;--bow-w:14%;--eyes-x:50.5%;--eyes-y:31%;--eyes-w:18%;--neck-x:51.8%;--neck-y:41%;--neck-w:23%}
 
 /* 伙伴页：宠物与饰品作为一个整体做互动动画，避免帽子和宠物错位 */
 .partner-card.v5 .pc-stage .pet-box{position:absolute;left:50%;bottom:2px;width:122px;height:124px;margin-left:-61px;z-index:3;

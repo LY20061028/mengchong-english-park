@@ -137,7 +137,7 @@ const GAME_KEY = 'petGamesV1';
 
 function defaults() {
   return {
-    ver: 3,
+    ver: 4,
     child: { name: '', grade: 1 },
     coins: 1280, xp: 0,
     activePet: 'cat', ownedPets: ['cat', 'dog', 'panda'],
@@ -167,19 +167,25 @@ function defaults() {
 }
 let st;
 function load() {
-  const d = defaults(); let raw = null, savedVer = 3;
+  const d = defaults(); let raw = null, savedVer = 4;
   try { raw = localStorage.getItem(KEY); const parsed = raw ? JSON.parse(raw) : null; if (parsed) { savedVer = parsed.ver || 0; st = Object.assign(d, parsed); } else st = d; }
   catch (e) { st = d; }
   for (const k in d) if (st[k] === undefined) st[k] = d[k];
   // 老存档（V2/V5 早期）：已经有宠物的直接算已孵化；旧版单条 chat 迁移进 chats.pet
   if (raw) {
     if (!st.egg || st.egg.hatched === undefined) st.egg = { day: 4, hatched: true, lastSign: '', justHatched: false };
-    // 第四轮：此前浏览器里残留的已孵化存档会直接跳过蛋期，这里统一回到蛋期 D1（只重置一次）
-    if (savedVer !== 3) {
+    // 第四轮：更早版本残留的已孵化存档会直接跳过蛋期，统一回到蛋期 D1（只重置一次）
+    if (savedVer < 3) {
       st.egg = { day: 1, hatched: false, lastSign: '', justHatched: false };
       st.signin = { lastDate: '', count: 0 };
-      st.ver = 3;
     }
+    // 第五轮：孵化口径从“第4天”修正为“签到满3天”。已经到 D3/签到3次的存档打开即破壳
+    if (st.egg && !st.egg.hatched && ((st.egg.day || 1) >= 3 || (st.signin && st.signin.count || 0) >= 3)) {
+      st.egg.day = 3;
+      st.egg.hatched = true;
+      st.egg.justHatched = true;
+    }
+    st.ver = 4;
     if (!st.chats) st.chats = d.chats;
     if (!st.chats.pet || !st.chats.pet.length) st.chats.pet = d.chats.pet;
     if (st.chat && st.chat.length) { st.chats.pet = st.chat; delete st.chat; }
@@ -446,7 +452,7 @@ function openSignin() {
 }
 function openEggInfo() {
   if (!st.egg || st.egg.hatched) return;
-  const stage = eggStage(); const left = Math.max(1, 4 - (st.egg.day || 1));
+  const stage = eggStage(); const left = Math.max(0, 3 - (st.egg.day || 1));
   openModal(`<button class="close-btn" data-act="modalClose" aria-label="关闭">${icon('ic_close')}</button>
     <img src="${EGG_IMGS[stage - 1]}" alt="蛋宝宝" style="width:190px;display:block;margin:0 auto 6px">
     <h3>蛋宝宝 · 第 ${stage} 天</h3>
@@ -459,10 +465,10 @@ function confirmSignin(day) {
   day = +day || nextSignDay();
   st.signin = { lastDate: dateKey(), count: day };
   st.coins += 20; st.xp += 10;
-  // 蛋期成长：连续签到推进 D1→D2→D3，第 4 天签到破壳孵出宠物
+  // 蛋期成长：连续签到推进 D1→D2→D3，第 3 天签到后破壳孵出宠物
   if (st.egg && !st.egg.hatched) {
     st.egg.day = Math.min(3, Math.max(st.egg.day || 1, day));
-    if (day >= 4) { st.egg.day = 4; st.egg.hatched = true; st.egg.justHatched = true; }
+    if (day >= 3 || st.egg.day >= 3) { st.egg.hatched = true; st.egg.justHatched = true; }
     st.egg.lastSign = dateKey();
   }
   save(); closeModal();
@@ -955,11 +961,11 @@ function viewOnboarding() {
   </div>`;
 }
 
-/* ---------- 5-02 首页 · 蛋期（D1-D3 蛋壳裂纹，签到满 4 天破壳） ---------- */
+/* ---------- 5-02 首页 · 蛋期（D1-D3 蛋壳裂纹，签到满 3 天破壳） ---------- */
 const EGG_IMGS = ['assets/v5/egg/egg_d1.png', 'assets/v5/egg/egg_d2.png', 'assets/v5/egg/egg_d3.png'];
 function eggStage() { return Math.max(1, Math.min(3, st.egg.day || 1)); }
 function viewHomeEgg() {
-  const stage = eggStage(); const left = Math.max(1, 4 - (st.egg.day || 1));
+  const stage = eggStage(); const left = Math.max(0, 3 - (st.egg.day || 1));
   const signed = signedToday(); const dayN = signed ? (st.signin.count || 1) : nextSignDay();
   const examDone = st.exam && st.exam.date === dateKey() && st.exam.done;
   let unclaimed = 0; try { unclaimed = taskStates().filter(t => t.done && !t.claimed).length; } catch (e) { }
@@ -1082,7 +1088,7 @@ function viewHome() {
 
 /* ---------- 5-18 伙伴乐园 · 蛋期（还没孵出来，先看蛋） ---------- */
 function viewPartnerEgg() {
-  const stage = eggStage(); const left = Math.max(1, 4 - (st.egg.day || 1));
+  const stage = eggStage(); const left = Math.max(0, 3 - (st.egg.day || 1));
   return `<div class="page-title pv5"><h1>伙伴乐园</h1><p>和小伙伴说两句英语吧</p></div>
   <div class="pc-panel partner-egg">
     <img class="egg-img sm" src="${EGG_IMGS[stage - 1]}" alt="蛋宝宝">
