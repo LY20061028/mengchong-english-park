@@ -18,20 +18,18 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Download static dist zip and update dist
-        env:
-          URL1: https://nlwwf-101-126-53-222.free.pinggy.net/static_dist_v9.zip
-          URL2: https://utyyw-101-126-53-222.run.pinggy-free.link/static_dist_v9.zip
+      - name: Publish dist to gh-pages root directly
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -H "X-Pinggy-No-Screen: true" "$URL1" -o /tmp/dist.zip || curl -fsSL --retry 3 -H "X-Pinggy-No-Screen: true" "$URL2" -o /tmp/dist.zip
-          python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/dist.zip'); assert z.testzip() is None; print('zip entries:', len(z.namelist())); z.extractall('/tmp/pkg')"
-          test -f /tmp/pkg/index.html && grep -q '?v=9' /tmp/pkg/index.html
-          rm -rf dist && mkdir -p dist
-          cp -r /tmp/pkg/. dist/
-          touch dist/.nojekyll
+          grep -q '?v=9' dist/index.html
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          cp -r dist/. /tmp/ghp/
+          touch /tmp/ghp/.nojekyll
+          cd /tmp/ghp
+          git init -q
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A dist
-          git commit -m "Update dist to review-fix5 v9"
-          git push origin HEAD:main
+          git checkout -q -b gh-pages
+          git add -A
+          git commit -q -m "Publish review-fix5 v9 to gh-pages"
+          git push --force https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git gh-pages:gh-pages
