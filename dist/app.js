@@ -146,7 +146,8 @@ function defaults() {
     signin: { lastDate: '', count: 0 },
     studyDays: {},
     usage: { date: dateKey(), studySeconds: 0, pausedDate: '' },
-    parent: { limit: 20, remind: true, sound: true, weekly: true, restShownDate: '', snoozeDate: '', snoozeUntil: 0 },
+    parent: { limit: 20, remind: true, sound: true, weekly: true, restShownDate: '', snoozeDate: '', snoozeUntil: 0, snoozeCount: 0, restLocked: false, restLockedAt: 0, restDoneDate: '' },
+    touchDaily: { date: dateKey(), count: 0, rewarded: 0, lastAt: 0 },
     tasks: { date: dateKey(), claimed: {} },
     wrongCounts: {}, reviewCount: 0, feedCount: 0,
     chatRole: 'pet',
@@ -184,7 +185,8 @@ function load() {
     if (st.chat && st.chat.length) { st.chats.pet = st.chat; delete st.chat; }
     if (!st.decor) st.decor = d.decor;
   }
-  if (!st.parent) st.parent = d.parent;
+  if (!st.parent) st.parent = d.parent; else { for (const k in d.parent) if (st.parent[k] === undefined) st.parent[k] = d.parent[k]; }
+  if (!st.touchDaily || st.touchDaily.date !== dateKey()) st.touchDaily = { date: dateKey(), count: 0, rewarded: 0, lastAt: 0 };
   if (!st.tasks) st.tasks = d.tasks;
   if (!st.usage) st.usage = d.usage;
   ensureDay();
@@ -218,6 +220,8 @@ function ensureDay() {
   if (!st.usage || st.usage.date !== today) st.usage = { date: today, studySeconds: 0, pausedDate: (st.usage && st.usage.pausedDate) || '' };
   if (!st.tasks || st.tasks.date !== today) st.tasks = { date: today, claimed: {} };
   if (!st.tasks.claimed) st.tasks.claimed = {};
+  if (!st.touchDaily || st.touchDaily.date !== today) st.touchDaily = { date: today, count: 0, rewarded: 0, lastAt: 0 };
+  if (st.parent && st.parent.snoozeDate !== today) st.parent.snoozeCount = 0;
 }
 function dayEntry(key) { const k = key || dateKey(); if (!st.studyDays[k]) st.studyDays[k] = { questions: 0, correct: 0, seconds: 0 }; return st.studyDays[k]; }
 function applyDecay() {
@@ -391,7 +395,7 @@ function toast(text, ms = 2200) {
 function openModal(html, cls = '') {
   const m = $('#modal'); m.innerHTML = `<div class="modal ${cls}">${html}</div>`; m.hidden = false;
 }
-function closeModal() { const m = $('#modal'); m.hidden = true; m.innerHTML = ''; state.restModalOpen = false; }
+function closeModal() { const m = $('#modal'); m.hidden = true; m.innerHTML = ''; state.restModalOpen = false; state.parentVerifyOpen = false; state.parentVerifyCb = null; }
 function openSheet(html) {
   const m = $('#sheetMask'); m.innerHTML = `<div class="sheet">${html}</div>`; m.hidden = false; state.sheetOpen = true;
 }
@@ -569,14 +573,34 @@ function spawnPetFx(ch, n) {
     layer.appendChild(s); setTimeout(() => s.remove(), 1500 + i * 70);
   }
 }
+const TOUCH_COOLDOWN_MS = 20 * 1000;
+const TOUCH_DAILY_MAX = 6;
 function petTouch() {
   if (!st.egg.hatched) { toast('蛋宝宝还没孵出来呢，先签到吧～'); return; }
+  ensureDay();
+  const td = st.touchDaily;
+  const now = Date.now();
   const r = PET_REACTIONS[rnd(0, PET_REACTIONS.length - 1)];
-  st.mood = Math.min(100, (st.mood || 0) + r.mood);
-  st.intimacy = Math.min(100, (st.intimacy || 0) + r.intimacy);
-  st.xp += r.xp; save(); checkBadges();
+  const elapsed = now - (td.lastAt || 0);
+  // 摸一摸：20 秒冷却 + 每日 6 次有效奖励上限；只小幅加开心值，不再白送经验与亲密度
+  if (elapsed < TOUCH_COOLDOWN_MS) {
+    petReact('touch');
+    const leftSec = Math.ceil((TOUCH_COOLDOWN_MS - elapsed) / 1000);
+    toast(`${activePetDef().name}：${r.say}（${leftSec} 秒后可再获互动奖励）`, 1600);
+    return;
+  }
+  td.lastAt = now;
+  if (td.rewarded >= TOUCH_DAILY_MAX) {
+    petReact('touch'); save();
+    toast(`${activePetDef().name}今天摸够啦～去闯关赚金币买小鱼干吧（今日摸一摸奖励已领完）`, 1800);
+    return;
+  }
+  td.count = (td.count || 0) + 1;
+  td.rewarded = (td.rewarded || 0) + 1;
+  st.mood = Math.min(100, (st.mood || 0) + 2);
+  save();
   petReact('touch');
-  toast(`${activePetDef().name}：${r.say}  开心值 +${r.mood} · 亲密度 +${r.intimacy}`, 1800);
+  toast(`${activePetDef().name}：${r.say} 开心值 +2（今日奖励 ${td.rewarded}/${TOUCH_DAILY_MAX}；经验与亲密靠闯关、喂食获得）`, 2000);
 }
 function feedWithFx() {
   if (!st.egg.hatched) { toast('蛋宝宝还没孵出来呢，先签到吧～'); return; }
@@ -663,6 +687,7 @@ function sendChat(raw, fixedRequestId) {
   const isGroup = rid === 'group';
   const requestId = fixedRequestId || (crypto.randomUUID ? crypto.randomUUID() : 'rq-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
   const list = chatList(rid);
+  const history = list.filter(m => m && (m.role === 'me' || m.role === 'pet') && m.en).slice(-16).map(m => ({ role: m.role === 'me' ? 'user' : 'assistant', text: String(m.en).slice(0, 200), zh: String(m.zh || '').slice(0, 200) }));
   list.push({ role: 'me', en: t, at: Date.now(), requestId });
   if (list.length > 60) st.chats[rid] = list.slice(-60);
   save(); render();
@@ -685,10 +710,10 @@ function sendChat(raw, fixedRequestId) {
   };
 
   if (window.PetCore) {
-    PetCore.chat({ role: isGroup ? 'group' : rid, text: t, requestId })
+    PetCore.chat({ role: isGroup ? 'group' : rid, text: t, requestId, history })
       .then(res => done({ en: res.en || (res.reply && res.reply.en) || 'Hello!', zh: res.zh || (res.reply && res.reply.zh) || '' }, res))
       .catch(() => {
-        const r = PetCore.localAIReply(isGroup ? 'group' : rid, t);
+        const r = PetCore.localAIReply(isGroup ? 'group' : rid, t, { history });
         done({ en: r.en, zh: r.zh }, r);
       });
   } else {
@@ -699,51 +724,146 @@ function sendChat(raw, fixedRequestId) {
 
 /* ---------- 家长设置 / 5-22 到点提醒 ---------- */
 function saveParentSettings() {
+  openParentVerify('修改家长设置需要家长验证', function () { applyParentSettings(); });
+}
+function applyParentSettings() {
   const d = state.parentDraft || { ...st.parent };
   st.parent = { ...st.parent, limit: d.limit, remind: d.remind, sound: d.sound };
   try { localStorage.setItem('petSound0', d.sound ? 'on' : 'off'); localStorage.setItem('petSound1', d.sound ? 'on' : 'off'); } catch (e) { }
-  // 码工A的 audio.js 在内存里维护开关，需要点一下它自己的隐藏按钮才能实时生效
   try {
     const bar = document.querySelector('body > div[style*="sticky"]');
     if (bar) bar.querySelectorAll('button').forEach(b => { const on = /开/.test(b.textContent); if (on !== !!d.sound) b.click(); });
   } catch (e) { }
-  save(); state.parentDraft = null; toast('已保存');
+  save(); state.parentDraft = null; toast('已保存家长设置');
   if (d.sound) { try { document.dispatchEvent(new Event('pet-correct')); } catch (e) { } }
   render();
 }
+function isRestLocked() {
+  ensureDay();
+  return !!(st.parent && st.parent.restLocked);
+}
+function guardGameEntry(actionFn) {
+  if (!isRestLocked()) return true;
+  openParentVerify('休息锁定中：重开学习闯关需家长验证', function () {
+    st.parent.restLocked = false;
+    st.parent.restLockedAt = 0;
+    save();
+    if (typeof actionFn === 'function') actionFn();
+  });
+  return false;
+}
+window.petRestGuard = guardGameEntry;
+
+function openParentVerify(reason, onPass) {
+  const a = rnd(7, 19), b = rnd(4, 15);
+  state.parentVerifyAns = a + b;
+  state.parentVerifyReason = reason || '请家长验证';
+  state.parentVerifyCb = typeof onPass === 'function' ? onPass : null;
+  state.parentVerifyOpen = true;
+  state.restModalOpen = false;
+  openModal(`
+    <h3>家长验证</h3>
+    <p class="muted small" style="margin-bottom:10px">${esc(state.parentVerifyReason)}</p>
+    <div class="parent-verify-box" style="background:#fff6eb;border-radius:14px;padding:14px;margin-bottom:12px">
+      <div id="parentVerifyQ" style="font-size:22px;font-weight:800;text-align:center;margin-bottom:10px">${a} + ${b} = ?</div>
+      <input id="parentVerifyInput" type="number" inputmode="numeric" placeholder="请输入答案" autocomplete="off"
+        style="width:100%;box-sizing:border-box;min-width:0;font-size:20px;padding:10px;border-radius:10px;border:2px solid #f0c89a;text-align:center">
+      <p id="parentVerifyErr" class="small" style="color:#d43d2a;margin:8px 0 0;min-height:18px"></p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-act="modalClose">取消</button>
+      <button class="btn btn-primary" data-act="parentVerifyOk">确认验证</button>
+    </div>`);
+  setTimeout(() => { const i = $('#parentVerifyInput'); if (i) i.focus(); }, 60);
+}
+function submitParentVerify() {
+  const input = $('#parentVerifyInput');
+  const v = input ? Number(input.value) : NaN;
+  if (!input || input.value.trim() === '' || !Number.isFinite(v) || Math.round(v) !== state.parentVerifyAns) {
+    const err = $('#parentVerifyErr');
+    if (err) err.textContent = '答案不正确，请家长重新输入（解锁未生效）';
+    if (input) { input.value = ''; input.focus(); }
+    return;
+  }
+  const cb = state.parentVerifyCb;
+  closeModal();
+  toast('家长验证通过');
+  if (cb) cb();
+}
+function parentUnlockRestFlow() {
+  openParentVerify('家长确认解除休息锁', function () {
+    st.parent.restLocked = false;
+    st.parent.restLockedAt = 0;
+    save();
+    render();
+    toast('休息锁已由家长解除，可以开始学习啦');
+  });
+}
+function lockBannerHtml() {
+  if (!isRestLocked()) return '';
+  const since = st.parent.restLockedAt ? new Date(st.parent.restLockedAt) : new Date();
+  const hh = String(since.getHours()).padStart(2, '0') + ':' + String(since.getMinutes()).padStart(2, '0');
+  return `<div class="card" style="margin:8px 0 10px;border:2px solid #f5a35c;background:linear-gradient(135deg,#fff7e8,#ffe9d4)">
+    <div class="row" style="margin:0;align-items:center">
+      <div class="grow"><b>休息锁定中（自 ${hh} 起）</b><p class="small muted" style="margin:4px 0 0">本应用内闯关已暂停；重开游戏需家长算术题验证，孩子无法自行绕开。</p></div>
+      <button class="btn small" data-act="parentUnlockRest" style="flex:none">家长解锁</button>
+    </div>
+  </div>`;
+}
+
+function snoozeUsedToday() {
+  const today = dateKey();
+  return st.parent.snoozeDate === today ? (st.parent.snoozeCount || 1) : 0;
+}
 function checkRest() {
-  if (state.restModalOpen) return;
-  if (!st.child.name) return;
+  if (state.restModalOpen || state.parentVerifyOpen || !st.child.name) return;
+  if (isRestLocked()) return;
   const p = st.parent; if (!p.remind) return;
   ensureDay();
   const today = dateKey();
-  if (st.usage.pausedDate === today) return;
+  if (p.restDoneDate === today) return;
   if (st.usage.studySeconds < p.limit * 60) return;
   if (p.snoozeUntil && Date.now() < p.snoozeUntil) return;
-  if (p.restShownDate === today && p.snoozeDate !== today) return;
-  const canSnooze = p.snoozeDate !== today;
-  st.parent.restShownDate = today; save();
-  state.restModalOpen = true;
+  const usedSnooze = snoozeUsedToday();
+  const canSnooze = usedSnooze < 2;
   const mins = Math.max(1, Math.round(st.usage.studySeconds / 60));
+  state.restModalOpen = true;
   openModal(`<button class="close-btn" data-act="restOk" aria-label="关闭">${icon('ic_close')}</button>
     <img class="rest-ill" src="${activePetDef().img}" alt="">
     <h3>该休息啦</h3>
     <p>今天已经学了 ${mins} 分钟，眼睛也要放假哦</p>
-    <div class="modal-actions single" style="flex-direction:column;gap:2px">
+    <p class="small muted">“休息一下”后本应用内闯关会锁定，重开需家长验证。</p>
+    <div class="modal-actions single" style="flex-direction:column;gap:8px">
+      ${canSnooze ? `<button class="btn ghost" data-act="restSnooze">再学 5 分钟（需家长验证，今日剩 ${2 - usedSnooze} 次）</button>` : ''}
       <button class="btn btn-primary" data-act="restOk">休息一下</button>
-      ${canSnooze ? '<button class="btn-link" data-act="restSnooze">再学 5 分钟</button>' : ''}
     </div>`);
 }
 function restOk() {
+  const today = dateKey();
+  st.parent.restLocked = true;
+  st.parent.restLockedAt = Date.now();
+  st.parent.restDoneDate = today;
+  st.usage.pausedDate = today;
+  st.parent.snoozeUntil = 0;
+  save();
   state.restModalOpen = false;
-  st.parent.pausedDate = dateKey(); save(); closeModal();
+  closeModal();
   state.history = []; state.view = 'home'; render(); window.scrollTo(0, 0);
+  toast('已进入休息锁定：本应用内闯关需家长验证后才能重开');
 }
 function restSnooze() {
-  state.restModalOpen = false;
-  st.parent.snoozeDate = dateKey(); st.parent.snoozeUntil = Date.now() + 5 * 60 * 1000; save(); closeModal();
-  toast('好呀，再学 5 分钟就要休息哦');
+  const used = snoozeUsedToday();
+  if (used >= 2) { toast('今天“再学 5 分钟”已用完，请休息一下'); return; }
+  openParentVerify('“再学 5 分钟”需要家长确认', function () {
+    st.parent.snoozeDate = dateKey();
+    st.parent.snoozeCount = used + 1;
+    st.parent.snoozeUntil = Date.now() + 5 * 60 * 1000;
+    save();
+    closeModal();
+    toast('家长已确认，再学 5 分钟');
+  });
 }
+
 
 /* ---------- 错题复习 ---------- */
 let review = null;
@@ -795,6 +915,7 @@ function reviewDone() { closeModal(); state.history = []; state.view = 'wrong'; 
 
 /* ---------- 游戏页联动 ---------- */
 function gotoQuiz() {
+  if (!guardGameEntry(function () { gotoQuiz(); })) return;
   state.history = []; state.view = 'game'; render(); window.scrollTo(0, 0);
   try { window.prepare(2); } catch (e) { }
 }
@@ -1214,11 +1335,15 @@ function viewParent() {
     <div class="set-row"><span>到点温和提醒</span><button class="switch ${d.remind ? 'on' : ''}" data-act="toggleRemind" role="switch" aria-checked="${d.remind}" aria-label="到点温和提醒"></button></div>
     <div class="set-row"><span>提示音</span><button class="switch ${d.sound ? 'on' : ''}" data-act="toggleSound" role="switch" aria-checked="${d.sound}" aria-label="提示音"></button></div>
   </section>
+  <section class="card parent-card" style="padding-top:8px;padding-bottom:8px">
+    <div class="set-row"><span>休息锁状态</span><b style="color:${isRestLocked() ? '#d9531e' : '#2c8a4b'}">${isRestLocked() ? '锁定中（闯关已拦截）' : '未锁定'}</b></div>
+    ${isRestLocked() ? '<button class="btn btn-primary parent-save" data-act="parentUnlockRest" style="margin-top:8px">家长验证解除休息锁</button>' : ''}
+  </section>
   <section class="card parent-card" style="padding-top:4px;padding-bottom:4px">
     <button class="report-row" data-go="stats"><b>学情周报</b><span>每周一生成 ›</span></button>
   </section>
   <button class="btn btn-primary parent-save" data-act="saveParent">保存设置</button>
-  <p class="parent-note">H5 无法强制锁屏，仅做温和提醒</p>
+  <p class="parent-note">家长保护：①点“休息一下”后本应用内闯关锁定，重开需家长算术验证；②“再学 5 分钟”每天最多 2 次且每次需家长验证；③保存家长设置需家长验证。H5 不锁手机系统屏幕，但应用内闯关入口已做真实拦截。</p>
   ${viewCorePanel()}`;
 }
 
@@ -1528,13 +1653,13 @@ function render() {
   }
   const bgCls = state.view === 'home' ? 'bg-home' : state.view === 'shop' ? 'bg-shop' : 'bg-me';
   app.hidden = false; app.className = bgCls; tabbar.hidden = false;
-  app.innerHTML = (VIEWS[state.view] || viewHome)();
+  app.innerHTML = lockBannerHtml() + (VIEWS[state.view] || viewHome)();
   renderTabbar();
 }
 function tab(name) {
   if (name === 'game') {
+    if (!guardGameEntry(function () { tab('game'); })) return;
     state.history = []; state.view = 'game'; render();
-    // 每次从底部导航进入游戏区，回到六款游戏大厅
     try { if (typeof window.home === 'function') window.home(); } catch (e) { }
     window.scrollTo(0, 0); return;
   }
@@ -1656,7 +1781,7 @@ document.addEventListener('click', e => {
       break;
     }
     /* rest */
-    case 'restOk': restOk(); break;
+    case 'restOk': restOk(); break; case 'parentVerifyOk': submitParentVerify(); break; case 'parentUnlockRest': parentUnlockRestFlow(); break;
     case 'restSnooze': restSnooze(); break;
     /* offline */
     case 'offlineRetry':
@@ -1673,6 +1798,7 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && state.parentVerifyOpen && e.target && e.target.id === 'parentVerifyInput') { e.preventDefault(); submitParentVerify(); return; }
   if (e.target && e.target.id === 'obName' && e.key === 'Enter') { e.preventDefault(); submitOnboard(); }
   if (e.target && e.target.id === 'chatInput' && e.key === 'Enter') { e.preventDefault(); const v = e.target.value; e.target.value = ''; sendChat(v); }
 });

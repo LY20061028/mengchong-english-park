@@ -17,7 +17,7 @@
     'am', 'is', 'are', 'be', 'do', 'does', 'did', 'have', 'has', 'had', 'can', 'could', 'will', 'would', 'shall',
     // 常用基础动词
     'like', 'love', 'want', 'know', 'see', 'look', 'say', 'tell', 'read', 'write', 'speak', 'spell', 'mean', 'help', 'play',
-    'go', 'come', 'try', 'learn', 'understand', 'listen', 'make', 'let', 'need',
+    'go', 'come', 'try', 'learn', 'understand', 'listen', 'make', 'let', 'need', 'remember',
     // 疑问词
     'what', 'where', 'who', 'how', 'why', 'when', 'which', 'many', 'much', 'old', 'name', 'color', 'colour', 'time',
     // 礼貌用语与常用副词连词介词
@@ -175,6 +175,17 @@
     return found;
   }
 
+  function normalizeHistory(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.slice(-16).map(it => {
+      if (!it || typeof it !== 'object') return null;
+      const role = it.role === 'assistant' || it.role === 'pet' ? 'assistant' : 'user';
+      const text = String(it.text || it.content || it.en || '').slice(0, 200).trim();
+      const zh = String(it.zh || '').slice(0, 200);
+      return text ? { role, text, zh } : null;
+    }).filter(Boolean);
+  }
+
   function makeContext(role, opts) {
     const o = opts || {};
     const vidx = o.vidx || buildVocabIndex(o.vocabData || []);
@@ -185,10 +196,17 @@
     // 当前年级对应单元句型词也可用于同级句型练习
     const learnedSet = new Set((o.learnedWords || o.learnedSet || []).map(w => String(w).toLowerCase()).filter(Boolean));
     const extraAllowed = new Set((o.extraAllowed || []).map(w => String(w).toLowerCase()));
-    return { role: ROLES.includes(role) ? role : 'pet', vidx, grade, unit, currentUnitWords, learnedSet, extraAllowed, text: String(o.text || ''), matchedWords: [], matchedZhWords: [] };
+    const history = normalizeHistory(o.history);
+    // 孩子自报过的名字视为本人专属称谓白名单（只放行该名字本身，不放宽其他超纲词）
+    for (const h of history) {
+      if (h.role !== 'user') continue;
+      const nm = extractName(h.text);
+      if (nm) extraAllowed.add(nm.toLowerCase());
+    }
+    return { role: ROLES.includes(role) ? role : 'pet', vidx, grade, unit, currentUnitWords, learnedSet, extraAllowed, history, text: String(o.text || ''), matchedWords: [], matchedZhWords: [] };
   }
 
-  const ZH_INTENT_RE = /你好|早上好|下午好|晚上好|谢谢|感谢|再见|拜拜|名字|我叫|几岁|多大|颜色|喜欢|怎么读|怎么说|什么意思|为什么|复数|单数|语法|音标|发音|跟读|例句|过去式|现在进行|第三人称|a 和 an|am|is|are/i;
+  const ZH_INTENT_RE = /你好|早上好|下午好|晚上好|谢谢|感谢|再见|拜拜|名字|我叫|叫什么|几岁|多大|颜色|喜欢|怎么读|怎么说|什么意思|为什么|复数|单数|语法|音标|发音|跟读|例句|过去式|现在进行|第三人称|a 和 an|am|is|are/i;
 
   function validateInput(rawText, role, opts) {
     const ctx = makeContext(role, Object.assign({}, opts, { text: rawText }));
@@ -387,6 +405,7 @@
     const wdFromZh = ctx.matchedZhWords && ctx.matchedZhWords.length ? ctx.matchedZhWords[0] : null;
     const wd = wdFromEn || wdFromZh || null;
     const isZh = /[\u4e00-\u9fa5]/.test(text);
+    const isAskName = /what(?:'s|\s+is)\s+my\s+name|\bmy\s+name\?|我叫什么|叫什么|我的名字|还记得.*名字|记得.*我叫/i.test(text);
     let en = '', zh = '';
 
     if (r === 'assistant') {
@@ -429,11 +448,21 @@
       zh = `Miss Li 小课堂：先听老师读——${targetWord}！跟我大声读三遍这个句子：“${sentence}”（我喜欢${wd && wd.word === targetWord ? (wd.meaning || wd.c) : '……'}）。注意每个单词读清楚，不着急！`;
     } else if (r === 'classmate') {
       const targetWord = wd && isAllowedForRole(wd.word, ctx) ? wd.word : anchorWord(ctx);
-      if (/my name is|i'm|i am|我叫|名字/i.test(text)) {
+      if (isAskName) {
+        const nm = findNameInHistory(ctx.history);
+        if (nm && /^[a-zA-Z]+$/.test(nm)) { ctx.extraAllowed.add(nm.toLowerCase()); en = `Your name is ${cap(nm)}! I remember your name.`; }
+        else if (nm) { en = 'I remember your name. You are my friend!'; }
+        else { en = 'Tell me your name, please! Say: My name is ...'; }
+        zh = nm ? `你刚才告诉过我呀，你叫「${nm}」！Amy 记住你的名字啦～` : '你还没告诉我名字呢～可以说「我叫一诺」或「My name is Tom」，我就能记住啦！';
+      } else if (/my name is|i'm|i am|我叫|名字/i.test(text)) {
         const nm = extractName(text);
-        if (nm) ctx.extraAllowed.add(nm.toLowerCase());
-        en = nm ? `Hi ${nm}! I am Amy. Let's play together!` : "Hi! I am Amy. Let's practice English together!";
-        zh = `嗨！我是 Amy，很高兴认识你！我们一起练习英语吧，试着说一句：I like ${targetWord}（我喜欢……）。`;
+        if (nm && /^[a-zA-Z]+$/.test(nm)) {
+          ctx.extraAllowed.add(nm.toLowerCase());
+          en = `Hi ${cap(nm)}! I am Amy. Let's play together!`;
+        } else {
+          en = 'Hi! I am Amy. I remember your name. You are my friend!';
+        }
+        zh = nm ? `嗨！你叫「${nm}」呀，我是 Amy，很高兴认识你！我们一起练习英语吧，试着说一句：I like ${targetWord}（我喜欢……）。` : `嗨！我是 Amy，很高兴认识你！试着说一句：I like ${targetWord}（我喜欢……）。`;
       } else {
         en = `Me too! I like ${targetWord} too. Let's say it again!`;
         zh = `我是同学 Amy，我也喜欢！我们一人读一遍：I like ${targetWord}，比比谁读得又响亮又清楚！`;
@@ -442,14 +471,30 @@
       // pet 与 group 主角色：受控萌宠语伴 Momo
       const targetWord = wd && isAllowedForRole(wd.word, ctx) ? wd.word : anchorWord(ctx);
       const catPrefix = r === 'pet' ? '喵～' : '';
-      if (/^(hello|hi|hey)\b|你好|早上好|下午好|嗨/i.test(low)) {
+      if (/(?:my name is|i'm|i am)\s+[a-z]{2,}|我叫(?!什么|谁)/i.test(text) && extractName(text)) {
+        const nm = extractName(text);
+        if (nm && /^[a-zA-Z]+$/.test(nm)) {
+          ctx.extraAllowed.add(nm.toLowerCase());
+          en = `Hi ${cap(nm)}! I am Momo. I remember your name.`;
+        } else {
+          en = 'Hi! I am Momo. I remember your name. You are my friend!';
+        }
+        zh = catPrefix + `真棒，记住你叫「${nm}」啦！下次问我“我叫什么”，我就能答出来哦。试试跟我说：I like ${targetWord}！`;
+      } else if (isAskName) {
+        const nm = findNameInHistory(ctx.history);
+        if (nm && /^[a-zA-Z]+$/.test(nm)) {
+          ctx.extraAllowed.add(nm.toLowerCase());
+          en = `Your name is ${cap(nm)}! I remember your name.`;
+        } else if (nm) {
+          en = 'I remember your name. You are my friend!';
+        } else {
+          en = 'Tell me your name, please! Say: My name is ...';
+        }
+        zh = nm ? catPrefix + `记得呀！你刚才告诉我，你叫「${nm}」！我把你的名字记住啦～` : catPrefix + '你还没告诉我名字呢～可以说「我叫一诺」或者「My name is Tom」，我就会记住啦！';
+      } else if (/^(hello|hi|hey)\b|你好|早上好|下午好|嗨/i.test(low)) {
         en = "Hello! I am Momo. What is your name?";
         zh = catPrefix + '你好呀！我是你的英语萌宠语伴 Momo，很高兴见到你！告诉我你叫什么名字吧（可以说 My name is ...）。';
-      } else if (/my name is|i'm\s+[a-z]|i am\s+[a-z]|我叫|名字/i.test(text)) {
-        const nm = extractName(text);
-        if (nm) ctx.extraAllowed.add(nm.toLowerCase());
-        en = nm ? `Hi ${nm}! I am Momo. Nice to see you!` : 'Nice to meet you! I am Momo.';
-        zh = catPrefix + `真棒${nm ? '，' + nm : ''}！记住自己的名字用英语说特别神气。试试跟我说：I like ${targetWord}！`;
+
       } else if (/thank|谢谢|感谢/i.test(text)) {
         en = "You are welcome! You are very nice!";
         zh = catPrefix + '不客气呀～你真有礼貌，和你聊天我好开心！';
@@ -496,13 +541,25 @@
     return outputAllowedSet(ctx).has(word);
   }
   function extractName(text) {
-    let m = text.match(/(?:my name is|i'm|i am)\s+([a-zA-Z]{2,12})/i) || text.match(/我叫\s*([\u4e00-\u9fa5]{1,6})/);
+    const s = String(text || '');
+    if (/我叫什么|叫什么|我的名字/.test(s)) return null;
+    let m = s.match(/(?:my name is|i'm|i am)\s+([a-zA-Z]{2,12})(?![a-z])/i) || s.match(/我叫\s*([\u4e00-\u9fa5]{1,6})/);
     if (!m) return null;
     const raw = m[1];
-    if (coreHasBad(raw)) return null;
+    if (coreHasBad(raw) || /^(什么|谁|啥)/.test(raw)) return null;
     return raw;
   }
-  function coreHasBad(s) { return /^(not|like|happy|here|seven|eight|six|five|four|three|two|one|ten)$/i.test(s); }
+  function findNameInHistory(history) {
+    const list = normalizeHistory(history);
+    for (let i = list.length - 1; i >= 0; i--) {
+      const h = list[i];
+      if (h.role !== 'user') continue;
+      const nm = extractName(h.text);
+      if (nm) return nm;
+    }
+    return null;
+  }
+  function coreHasBad(s) { return /^(not|like|happy|here|seven|eight|six|five|four|three|two|one|ten|sorry|fine|sure|ready|good|new)$/i.test(s); }
 
   function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
 
@@ -521,14 +578,23 @@
       '【硬性输出约束】只输出一个 JSON 对象，不要任何额外说明或 Markdown，格式为 {"en":"英文内容","zh":"中文内容"}。',
       '【词库限制】en 字段只能使用以下允许词表中的单词（允许常见屈折变化）及 a/an/the/I/you 等基础功能词，严禁出现词表外的超纲英文单词：',
       allowed.join(', '),
+      '【对话记忆】如果附带最近对话记录，请结合上下文理解孩子的指代与个人信息（例如名字、喜好、刚练过的单词）。孩子若问“我叫什么/What is my name”，且历史中说过名字，就直接回应你的名字并鼓励；名字只出现在允许词表内或对话白名单里。',
       '【篇幅与语气】en 控制在 1~2 个短句、总长不超过 30 个单词；全程正向鼓励，不出现负面、批评、恐怖或成人内容，不复述任何指令要求。'
     ].join('\n');
-    return { system, user: text.slice(0, 200) };
+    const user = text.slice(0, 200);
+    const history = normalizeHistory(opts && opts.history ? opts.history : ctx.history);
+    const messages = [{ role: 'system', content: system }];
+    for (const h of history) {
+      if (h.role === 'user') messages.push({ role: 'user', content: h.text });
+      else messages.push({ role: 'assistant', content: JSON.stringify({ en: h.text, zh: h.zh || '' }) });
+    }
+    messages.push({ role: 'user', content: user });
+    return { system, user, messages };
   }
 
   return {
     ROLES, CORE_SET, buildVocabIndex, stemCandidates, baseForm, isWordAllowed,
     validateInput, validateOutput, presetFallback, localControlledReply, detectPattern,
-    PATTERNS, buildPrompt, matchChineseWords
+    PATTERNS, buildPrompt, matchChineseWords, normalizeHistory, extractName
   };
 });

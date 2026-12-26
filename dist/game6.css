@@ -234,3 +234,19 @@
 #gameRoot.home{padding:0 0 104px;background:#fff9f0}
 #gameRoot:not(.home){padding-bottom:104px}
 #gameRoot .hall button{cursor:pointer}
+
+
+/* 本轮整改：单元/年级选择器与 4 选项网格（防 320px 小屏及横屏溢出） */
+#gameRoot .grade-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+#gameRoot .grade-pick .grade-btn{width:100%;min-width:0;margin:0;padding:7px 4px;font-size:15px;min-height:42px;border-radius:14px;white-space:normal;line-height:1.2;text-align:center}
+#gameRoot .grade-pick .grade-btn.on{outline:3px solid #ff8a5b;background:linear-gradient(#ffb388,#ff7852);color:#fff}
+#gameRoot .unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+#gameRoot .unit-grid .unit-card{display:block;width:100%;min-width:0;margin:0;padding:9px 8px;box-sizing:border-box;text-align:left;white-space:normal;border-radius:16px;font-size:13px;line-height:1.35;min-height:72px}
+#gameRoot .unit-grid .unit-card b{display:block;font-size:13px;margin-bottom:3px;word-break:break-word;color:#6a3212}
+#gameRoot .unit-grid .unit-card small{display:block;font-size:11px;color:#7a5a46;line-height:1.3;font-weight:600}
+#gameRoot .unit-grid .unit-card.on{outline:3px solid #ff7a45;border-color:#ff8a5b;background:linear-gradient(#fff1e6,#ffe3d1);box-shadow:0 0 0 1px #ff8a5b}
+#gameRoot .unit-cta{display:block;width:100%;min-width:0;margin:10px 0 4px;font-size:17px;padding:10px 8px;white-space:normal;line-height:1.3}
+#gameRoot .unit-tip{font-size:12px;color:#7a5a46;margin:6px 0;line-height:1.45;min-width:0;word-break:break-word}
+#gameRoot .row.opt-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#gameRoot .row.opt-row button{width:100%;min-width:0;margin:0;padding:8px 8px;box-sizing:border-box;white-space:normal;word-break:break-word;font-size:16px;line-height:1.3;min-height:52px;text-align:left}
+#gameRoot .row.opt-row button:before{width:24px;line-height:24px;margin-right:6px;flex:none}

@@ -19,8 +19,17 @@ function sprite(name,id=name){
   </svg>`
 }
 const units=['apple 苹果 🍎,banana 香蕉 🍌,grape 葡萄 🍇,pear 梨 🍐,orange 橙子 🍊,peach 桃子 🍑,lemon 柠檬 🍋,melon 甜瓜 🍈,cherry 樱桃 🍒,kiwi 猕猴桃 🥝','cat 猫 🐱,dog 狗 🐶,pig 猪 🐷,duck 鸭子 🦆,cow 牛 🐮,fish 鱼 🐟,bird 鸟 🐦,bear 熊 🐻,lion 狮子 🦁,fox 狐狸 🦊'].map(s=>s.split(',').map(x=>{let [w,c,e]=x.split(' ');return {w,c,e}}))
-// 码工 C：优先采用统一 120 词库中的游戏单元映射（unit 0/1 与原 20 词一致）
-if(window.PET_GAME_UNITS&&window.PET_GAME_UNITS.length>=2){for(let i=0;i<2;i++){if(window.PET_GAME_UNITS[i]){units[i]=window.PET_GAME_UNITS[i].map(function(x){return {w:x.w,c:x.c,e:x.e};});}}}
+// 码工 C：全量接入统一词库 12 单元 170 词，所有单元都可直接选玩（不再只映射 unit 0/1）
+const allVocabWords=(window.PET_VOCAB_DATA&&window.PET_VOCAB_DATA.words)||[]
+const vocabUnitMeta=(window.PET_VOCAB_DATA&&window.PET_VOCAB_DATA.units)||[]
+for(let i=0;i<12;i++){
+  const ws=allVocabWords.filter(x=>Number(x.unit)===i)
+  if(ws.length){units[i]=ws.map(x=>({w:x.word||x.w,c:x.c||x.meaning,e:x.e||x.emoji||'📘'}))}
+  else if(!units[i]){units[i]=(window.PET_GAME_UNITS&&window.PET_GAME_UNITS[i]?window.PET_GAME_UNITS[i]:units[0]).map(x=>({w:x.w,c:x.c,e:x.e}))}
+}
+const unitNames=Array.from({length:12},(_,u)=>{const m=vocabUnitMeta.find(x=>Number(x.unit)===u);return m?(m.title||m.name):['水果乐园','动物伙伴','文具天地','缤纷颜色','数字宝宝','我的身体','我的家庭','玩具与物品','美食与饮品','动物世界','快乐动作','可爱形容词'][u]})
+const unitEmojis=['🍎','🐱','✏️','🎨','🔢','👧','👨‍👩‍👧','🧸','🍰','🦒','🏃','🌟']
+const unitGrade=u=>{const m=vocabUnitMeta.find(x=>Number(x.unit)===u);return m?Number(m.grade)||1:u<=4?1:u<=7||u===10?2:3}
 const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog')
 const mascots=['xueqiu','xiaoju','huhu','doudou','tuantuan','tengteng']
 const mascot=game=>'art/pet_'+mascots[game]+'.png'
@@ -28,17 +37,145 @@ $('.closePause').innerHTML=icons.ic_close
 const names=['单词连一连','字母大冒险','双人抢答赛','拼写大作战','语法小侦探','情景对话']
 const abc=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const grammar=['She have two cats.|have|has|having|hadly','He like apples.|like|likes|liking|lik','I am ten year old.|year|years|yeares|yers','We play football yesterday.|play|played|plays|playing','I see three dog.|dog|dogs|doges|dogg','This is a bananna.|bananna|banana|banane|bannana','They is happy.|is|are|am|be','It rain yesterday.|rain|rained|rains|raining','I like orenges.|orenges|oranges|orangs|orangees'].map(s=>{let [text,bad,key,...rest]=s.split('|');return {text,bad,key,rest}})
+const grammar=[
+ 'She have two cats.|have|has|having|had|have',
+ 'He like apples.|like|likes|liked|liking|like',
+ 'I am ten year old.|year|years|year|yeares|yers',
+ 'We play football yesterday.|play|played|plays|playing|play',
+ 'I see three dog.|dog|dogs|doges|dogg|dog',
+ 'This is a bananna.|bananna|banana|banane|bannana|bananna',
+ 'They is happy.|is|are|am|be|is',
+ 'It rain yesterday.|rain|rained|rains|raining|rain',
+ 'I like orenges.|orenges|oranges|orangs|orangees|orenges',
+ 'Tom have a red bag.|have|has|having|had|have',
+ 'She go to school by bus.|go|goes|going|gone|go',
+ 'I has a new book.|has|have|had|having|has',
+ 'I see three bus.|bus|buses|buss|busse|bus',
+ 'She is play the piano.|play|playing|plays|played|play',
+ 'He can sings well.|sings|sing|sang|sung|sings',
+ 'I am go home now.|go|going|goes|gone|go',
+ 'This is a orange.|a|an|the|this|a',
+ 'That is an book.|an|a|the|one|an',
+ 'There is two pens on the desk.|is|are|am|be|is',
+ 'My mother is cook dinner.|cook|cooking|cooks|cooked|cook',
+ 'We are go to the park.|go|going|goes|gone|go',
+ 'I do not likes milk.|likes|like|liked|liking|likes',
+ 'She have got a kite.|have|has|having|had|have',
+ 'It is sunny yesterday.|is|was|are|were|is',
+ 'I see a elephant.|a|an|the|two|a',
+ 'They are runing fast.|runing|running|ran|runs|runing',
+ 'Do not runs here.|runs|run|ran|running|runs',
+ 'She like swim in summer.|swim|swimming|swims|swam|swim',
+ 'This pens is blue.|pens|pen|pencil|penss|pens',
+ 'We has three classes.|has|have|had|having|has',
+ 'The childs are happy.|childs|children|child|childes|childs',
+ 'She watch TV every evening.|watch|watches|watchs|watched|watch'
+].map(s=>{let [text,bad,key,...rest]=s.split('|');return {text,bad,key,rest}})
+function cap1(s){return s?s[0].toUpperCase()+s.slice(1):s}
+function artWord(w){return /^[aeiou]/i.test(w)?'an':'a'}
+function thirdPerson(w){if(/[^aeiou]y$/.test(w))return w.slice(0,-1)+'ies';if(/(ch|sh|x|s)$/.test(w))return w+'es';return w+'s'}
+function optList(key,rest){
+  const out=[]
+  for(const x of (rest||[])){const v=String(x);if(v&&v!==key&&!out.includes(v))out.push(v)}
+  return shuffle([key,...out.slice(0,3)])
+}
+function quizOpts(q){
+  const seen=new Set([q.c]),pool=[]
+  const pushPool=arr=>{for(const x of shuffle(arr)){const c=x&&x.c;if(c&&!seen.has(c)){seen.add(c);pool.push(c)}}}
+  pushPool(units[u]||[])
+  pushPool(allVocabWords.map(x=>({c:x.c||x.meaning})))
+  pushPool(['苹果','小猫','书包','红色','三','快乐','奔跑','妈妈'])
+  return shuffle([q.c,...pool.slice(0,3)])
+}
+function unitGrammarItems(u){
+  const ws=units[u]||[],items=[]
+  const nounU=[0,1,2,5,6,7,9].includes(u)
+  ws.forEach((it,idx)=>{
+    const w=it.w
+    if(nounU){items.push({text:`This are my ${w}.`,bad:'are',key:'is',rest:['are','am','be']})}
+    if(nounU&&idx%2===0){
+      if(/^[aeiou]/i.test(w))items.push({text:`This is a ${w}.`,bad:'a',key:'an',rest:['a','the','two']})
+      else items.push({text:`This is an ${w}.`,bad:'an',key:'a',rest:['an','the','two']})
+    }else if(nounU){
+      items.push({text:`This are my ${w}.`,bad:'are',key:'is',rest:['are','am','be']})
+    }else if(u===10){
+      const tp=thirdPerson(w)
+      items.push({text:`He ${w} every day.`,bad:w,key:tp,rest:[w,w+'ing',w+'ed']})
+    }else if(u===4){
+      items.push({text:`I am ${w} year old.`,bad:'year',key:'years',rest:['year','yeares','yrs']})
+    }else{
+      items.push({text:`This are my ${w}.`,bad:'are',key:'is',rest:['are','am','be']})
+    }
+  })
+  return items
+}
+function grammarPool(u){return [...grammar,...unitGrammarItems(u)]}
 const talks=[
-['餐厅点餐','What would you like?','A sandwich, please.','I am seven.','It is blue.'],
-['餐厅点餐','Would you like some water?','Yes, please.','At school.','I am Tom.'],
-['认识朋友','What is your name?','My name is Amy.','It is red.','Two pears.'],
-['认识朋友','How old are you?','I am eight.','On the desk.','It is a book.'],
-['街头问路','Where is the park?','It is next to the school.','I like milk.','Nice to meet you.'],
-['街头问路','How can I get to the zoo?','Turn left here.','It is a cat.','I am fine.'],
-['动物园','What animal do you like?','I like pandas.','I am six.','Good morning.'],
-['水果店','How many apples do you want?','Three, please.','It is sunny.','I can swim.']
-].map(([scene,text,key,...rest])=>({scene,text,key,rest}))
+ ['餐厅点餐','What would you like?','A sandwich, please.','I am seven.','It is blue.'],
+ ['餐厅点餐','Would you like some water?','Yes, please.','At school.','I am Tom.'],
+ ['认识朋友','What is your name?','My name is Amy.','It is red.','Two pears.'],
+ ['认识朋友','How old are you?','I am eight.','On the desk.','It is a book.'],
+ ['街头问路','Where is the park?','It is next to the school.','I like milk.','Nice to meet you.'],
+ ['街头问路','How can I get to the zoo?','Turn left here.','It is a cat.','I am fine.'],
+ ['动物园','What animal do you like?','I like pandas.','I am six.','Good morning.'],
+ ['水果店','How many apples do you want?','Three, please.','It is sunny.','I can swim.'],
+ ['文具店','How much is this bag?','Twenty yuan, please.','It is a bag.','I am fine.'],
+ ['文具店','Can I help you?','Yes, I want a pen.','It is red.','At seven o clock.'],
+ ['认识朋友','Nice to meet you!','Nice to meet you, too.','I am nine.','It is green.'],
+ ['家庭生活','Who is that woman?','She is my mother.','It is a dog.','Three, please.'],
+ ['家庭生活','Is he your father?','Yes, he is.','It is blue.','I like rice.'],
+ ['颜色问答','What colour is your bag?','It is red.','It is a bag.','I am eight.'],
+ ['颜色问答','Do you like blue?','Yes, blue is nice.','I am six.','On the desk.'],
+ ['数字问答','How many books are on the desk?','Five, please.','It is a book.','I can read.'],
+ ['运动能力','Can you swim?','Yes, I can.','It is blue.','At school.'],
+ ['运动能力','What can you do?','I can jump and run.','It is a bird.','In the bag.'],
+ ['生日派对','Happy birthday to you!','Thank you!','I am happy.','It is a cake.'],
+ ['生日派对','How old is your brother?','He is five.','It is a ball.','He is happy.'],
+ ['学校课堂','Stand up, please. What is this?','It is a desk.','I am seven.','Yes, it is red.'],
+ ['学校课堂','What is in your schoolbag?','A book and two pens.','I am fine.','Turn left.'],
+ ['日常问候','Good morning! How are you?','I am fine, thank you.','It is sunny.','A cat, please.'],
+ ['日常问候','Goodbye! See you tomorrow.','Goodbye! See you.','I am ten.','It is a bus.']
+].map(([scene,text,key,...rest])=>{
+  for(const e of ['At school.','Good morning, Miss Li.','Yes, I can swim.','It is yellow.']){if(rest.length<3 && e!==key && !rest.includes(e))rest.push(e)}
+  return {scene,text,key,rest}
+})
+function unitTalkItems(u){
+  const ws=units[u]||[],items=[],locKeys=['It is on the desk.','It is in the bag.','It is under the chair.']
+  const genericRest=['My name is Amy.','Three, please.','Yes, I can.']
+  ws.forEach((it,idx)=>{
+    const w=it.w
+    if(u===3){
+      items.push({scene:'缤纷颜色',text:'What colour is it?',key:`It is ${w}.`,rest:['It is a cat.','Three, please.','I can swim.']})
+      items.push({scene:'缤纷颜色',text:'What colour do you like?',key:`I like ${w}.`,rest:['At school.','Two, please.','She is my mom.']})
+    }else if(u===4){
+      items.push({scene:'数字问答',text:'How many stars are there?',key:`There are ${w} stars.`,rest:['It is red.','On the desk.','Yes, please.']})
+      items.push({scene:'数字问答',text:'How many can you see?',key:`I see ${w}.`,rest:['It is blue.','I can swim.','On the desk.']})
+    }else if(u===6){
+      items.push({scene:'我的家庭',text:'Who is this?',key:`This is my ${w}.`,rest:['It is blue.','Three, please.','I can run.']})
+      items.push({scene:'我的家庭',text:'Who do you love in your family?',key:`I love my ${w}.`,rest:['It is a book.','At seven.','Blue, please.']})
+    }else if(u===8){
+      items.push({scene:'美食饮品',text:'What would you like?',key:`I would like some ${w}.`,rest:['I am seven years old.','It is under the chair.','Good morning, Miss Li.']})
+      items.push({scene:'美食饮品',text:'What food or drink do you like?',key:`I like ${w}.`,rest:['On the desk.','Three, please.','She is my aunt.']})
+    }else if(u===10){
+      items.push({scene:'快乐动作',text:`Can you ${w}?`,key:`Yes, I can ${w}.`,rest:['It is on the desk.','Three, please.','My name is Tom.']})
+      items.push({scene:'快乐动作',text:`Please ${w}! Can you do it?`,key:`Yes, I can ${w}!`,rest:['On the desk.','It is blue.','I am eight.']})
+    }else if(u===11){
+      items.push({scene:'可爱形容词',text:'How is it? Tell me.',key:`It is ${w}.`,rest:['On the desk.','Three, please.','I have a kite.']})
+      items.push({scene:'可爱形容词',text:`Tell me a word about it: use ${w}.`,key:`It is very ${w}.`,rest:['Three apples.','In the bag.','Good morning.']})
+    }else if(u===5){
+      items.push({scene:'我的身体',text:`Can you point to your ${w}?`,key:`Look! This is my ${w}.`,rest:['It is blue.','Three, please.','At school.']})
+      items.push({scene:'我的身体',text:`Touch your ${w}. What do you say?`,key:`This is my ${w}.`,rest:['It is red.','Five, please.','I can jump.']})
+    }else if(u===2||u===7){
+      items.push({scene:unitNames[u],text:'What is this?',key:`It is ${artWord(w)} ${w}.`,rest:['It is blue.','Three, please.','I am fine.']})
+      items.push({scene:unitNames[u],text:`Where is my ${w}?`,key:locKeys[idx%3],rest:genericRest})
+    }else{
+      items.push({scene:unitNames[u],text:'What is this in English?',key:`It is ${artWord(w)} ${w}.`,rest:['It is blue.','Three, please.','I am fine.']})
+      items.push({scene:unitNames[u],text:`Do you like ${w}?`,key:`Yes, I like ${w}!`,rest:['On the desk.','Three, please.','Good morning.']})
+    }
+  })
+  return items
+}
+function talkPool(u){return [...talks,...unitTalkItems(u)]}
 const btn=(label,fn,cls='',off=false)=>'<button class="'+cls+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+label+'</button>'
 let db={wrong:{},master:{},history:[],grade:1},warning=''
 // 与码工B首页/错题本/学情共用同一份本地存档（petGamesV1）；兼容旧版四游戏留下的扁平错题结构
@@ -64,22 +201,32 @@ function home(){stop();window.scrollTo(0,0);main.className='home';main.innerHTML
 function page(title,body){main.className=active?'playing game'+m:'menu'
  if(!active)window.scrollTo(0,0)
  main.innerHTML='<header>'+btn(icons.ic_back+(active?'退出':'返回'),active?'pauseGame()':'home()')+'<b>'+title+'</b><span>'+(active?records.length+' / '+qs.length:icons.nav_partner)+'</span></header>'+body}
-function prepare(k){stop();m=k;let free=db.grade>0&&units[0].every(x=>db.master[x.w]>=3)
-page(names[m],'<article><img class="pet" src="'+mascot(m)+'"><h2>'+names[m]+'</h2><p>'+['先点英文，再选中文。两组共 8 对。','按 A 到 Z 的顺序点完 26 个字母。','宝贝和家长先抢再答，每题 15 秒，共 10 题。','看图或听音拼写 8 个单词，可以用键盘或手写。','先找出句子中有问题的词，再选正确写法，共 6 题。','家长读问题，孩子选回答。下一轮交换角色，共 5 轮。'][m]+'</p><select onchange="db.grade=+this.value;save()">'+[1,2,3].map(v=>'<option value="'+v+'" '+(db.grade===v?'selected':'')+'>'+v+' 年级</option>').join('')+'</select></article>'+(m===3?'<p>'+btn(listen?'听音拼写 ⇄':'看图拼写 ⇄','listen=!listen;prepare(3)')+'</p>':'')+'<div class="row">'+([0,2,3].includes(m)?btn('水果关  ▶','begin(0)','hot')+btn((free?'':icons.ic_lock)+'动物关','begin(1)','blue',!free):btn('开始挑战  ▶','begin(0)','hot'))+'</div>'+([0,2,3].includes(m)&&!free?'水果词汇全部掌握后解锁动物关 · '+units[0].filter(x=>db.master[x.w]>=3).length+'/10':''))}
+function selUnitIdx(){const u=Number(db.selUnit);return Number.isInteger(u)&&u>=0&&u<units.length?u:0}
+function pickUnit(u){u=Number(u)||0;if(u<0||u>=units.length)u=0;db.selUnit=u;save();prepare(m)}
+function setGameGrade(v){v=Number(v)||1;db.grade=v;db.selUnit=v===2?5:v===3?8:0;save();prepare(m)}
+function quizSeconds(){return level===3?8:level===2?10:12}
+function prepare(k){
+ stop();m=k;const sel=selUnitIdx(),gradeRow='<div class="grade-pick">'+[1,2,3].map(v=>btn(v+' 年级','setGameGrade('+v+')','grade-btn'+(db.grade===v?' on':''))).join('')+'</div>'
+ const desc=['先点英文，再选中文。两组共 8 对，可从 12 个主题单元任选练习。','按 A 到 Z 的顺序点完 26 个字母，各单元通用。','宝贝和家长先抢再答：每题 4 个中文选项，限时 8–12 秒随难度动态加速，共 10 题。','看图或听音拼写单词：支持键盘输入或书空练习（笔迹轨迹比对给候选字母，不是智能识别模型）。','先找出句子中有问题的词，再选正确写法。大题库结合所选单元词句随机抽 6 题。','家长读问题，孩子选回答，每局随机抽 5 组情景并打乱选项顺序，下次交换角色。'][m]
+ page(names[m],'<article><img class="pet" src="'+mascot(m)+'"><h2>'+names[m]+'</h2><p>'+desc+'</p><div class="unit-tip">年级选择（决定初始难度）：</div>'+gradeRow+(m===1?'<div class="unit-tip">字母大冒险练习 A–Z 顺序，直接点击下方开始挑战即可。</div>':'<div class="unit-tip">选择练习单元（12 单元 · 170 词全部开放可玩，进度自动保存）：</div><div class="unit-grid">'+Array.from({length:12},(_,u)=>{const mc=units[u].filter(x=>db.master[x.w]>=3).length;return btn('<b>'+unitEmojis[u]+' '+unitNames[u]+'</b><small>'+unitGrade(u)+'年级 · '+units[u].length+'词 · 已掌握 '+mc+'/'+units[u].length+'</small>','pickUnit('+u+')','unit-card'+(sel===u?' on':''))}).join('')+'</div>')
+ +(m===3?'<div class="row"><button class="blue" onclick="listen=!listen;prepare(3)">'+(listen?'听音拼写 ⇄':'看图拼写 ⇄')+'</button></div>':'')
+ +(m===1?'<div class="row">'+btn('开始字母挑战  ▶','begin(0)','hot')+'</div>':'<button class="hot unit-cta" onclick="begin('+sel+')">开始闯关：'+unitEmojis[sel]+' '+unitNames[sel]+' ▶</button><div class="row"><span class="unit-tip" style="width:100%;margin:0">快捷入口：</span>'+btn('水果关  ▶','begin(0)','hot')+btn('动物关  ▶','begin(1)','blue')+'</div>')+warning)
+}
 function begin(unit,rev=null){
- stop();active=true;u=unit;review=rev;records=[];events=[];index=combo=0;score=[0,0];start=Date.now();round=crypto.randomUUID?.()||start+'-'+Math.random();level=db.grade
- qs=rev?[rev]:m===1?abc.map(w=>({w})):shuffle(m===4?grammar:m===5?talks:units[u]).slice(0,[8,26,10,8,6,5][m])
+ if(window.petRestGuard&&!window.petRestGuard('开始本局游戏',function(){begin(unit,rev)}))return
+ stop();active=true;unit=Number(unit);if(!Number.isInteger(unit)||unit<0||unit>=units.length)unit=0;u=unit;review=rev;records=[];events=[];index=combo=0;score=[0,0];start=Date.now();round=crypto.randomUUID?.()||start+'-'+Math.random();level=Math.min(3,Math.max(1,Number(db.grade)||1))
+ qs=rev?[rev]:m===1?abc.map(w=>({w})):m===4?shuffle([...shuffle(unitGrammarItems(u)).slice(0,3),...shuffle(grammar).slice(0,3)]):m===5?shuffle([...shuffle(unitTalkItems(u)).slice(0,2),...shuffle(talks).slice(0,3)]):shuffle(units[u]).slice(0,[8,26,10,8][m])
  try{window.dispatchEvent(new CustomEvent('petgame:start',{detail:{mode:m,unit:u,review:!!rev}}))}catch(e){}
  next()
 }
 function next(){
  rec?.abort();if(records.length===qs.length)return finish()
  if(m===0&&records.length%4===0){left=qs.slice(records.length,records.length+4);right=shuffle(review?[review,...shuffle(units[u].filter(a=>a.w!==review.w)).slice(0,3)]:left);done=[]}
- q=m===0?left.find(x=>!done.includes(x)):qs[records.length];chosen=false;tries=phase=replays=0;typed='';locked=false;owner=-1;seconds=m===2?15:25
- opts=m===2?shuffle([q.c,shuffle(units[u].filter(a=>a.w!==q.w))[0].c]):m>=4?shuffle([q.key,...q.rest]):m===1?level===1?abc:level===2?[...abc].reverse():shuffle(abc):abc
+ q=m===0?left.find(x=>!done.includes(x)):qs[records.length];chosen=false;tries=phase=replays=0;typed='';locked=false;owner=-1;seconds=m===2?quizSeconds():25
+ opts=m===2?quizOpts(q):m>=4?optList(q.key,q.rest):m===1?level===1?abc:level===2?[...abc].reverse():shuffle(abc):abc
  draw();tick();if(m===3&&listen){if(window.speechSynthesis)say(q.w,true);else $('#msg').textContent=q.c}
 }
-function tick(){clearInterval(clock);clock=setInterval(()=>{if(document.hidden)return;seconds--;$('#time').textContent=seconds+' 秒';if(seconds<=0){if(m===2)answer('',true);else{feedback('想一想吧',hint());seconds=25}}},1000)}
+function tick(){clearInterval(clock);clock=setInterval(()=>{if(document.hidden)return;seconds--;const el=$('#time');if(el)el.textContent=seconds+' 秒';if(seconds<=0){if(m===2)answer('',true);else{feedback('想一想吧',hint());seconds=25}}},1000)}
 function hint(){
  switch(m){
   case 0:return '找找 '+q.w+' 对应的 '+q.e+' '+q.c
@@ -101,7 +248,7 @@ function feedback(title,detail){
 }
 function guide(){
  const count=records.length+(locked?0:1)
- const label=[u?'动物配对':'水果配对','字母顺序','亲子抢答',listen?'听音拼写':'看图拼写',phase?'选出正确写法':'找出小错误',q.scene][m]
+ const label=[unitNames[u]+'配对','字母顺序','亲子抢答 · '+unitNames[u]+'（Lv.'+level+' · 限时 '+quizSeconds()+' 秒）',(listen?'听音':'看图')+'拼写 · '+unitNames[u],phase?'选出正确写法':'找出小错误',q.scene][m]
  return '<div class="guide"><img alt="" src="'+mascot(m)+'"><b>第 '+count+' '+(m===5?'轮':'题')+'　'+label+'</b><span class="countdown">'+(locked?icons.ic_check:icons.ic_clock)+'<span id="time">'+(locked?'完成':seconds+' 秒')+'</span></span></div>'
 }
 function draw(msg=''){
@@ -109,11 +256,11 @@ function draw(msg=''){
  if(m===0)body='<div class="grid">'+[left,right].map((arr,j)=>'<div>'+arr.map((a,k)=>btn((done.includes(a)?'✓ ':'')+(j?a.c:a.e+' '+a.w),j?'answer(right['+k+'].c)':'choose('+k+')',done.includes(a)?'paired':!j&&a===q&&chosen?'pick':'',locked||done.includes(a)||j&&!chosen)).join('')+'</div>').join('')+'<svg id="links"></svg></div>'
  if(m===1)body='<div class="clouds"><span class="kitten">'+sprite('kitten')+'</span>'+ (review?'<b>'+q.w.toLowerCase()+'</b>':abc.slice(Math.max(0,abc.indexOf(q.w)-2),abc.indexOf(q.w)+2).map(c=>'<b class="'+(c===q.w?'missing':'')+'">'+(c===q.w&&!locked?'?':c)+'</b>').join(''))+'</div><div class="keys">'+opts.map((v,k)=>btn(v,'answer(opts['+k+'])',records.some(a=>a.w===v)?'done':'',locked||records.some(a=>a.w===v))).join('')+'</div>'
  if(m===2)body='<div class="versus"><span><img alt="" src="art/pet_xiaoju.png">宝贝</span><b>'+score.join(' : ')+'</b><span><img alt="" src="art/pet_doudou.png">家长</span></div><h2>'+q.w+' 是什么意思？</h2><div class="row">'+opts.map((s,k)=>btn(s,'answer(opts['+k+'])','',locked||owner<0)).join('')+'</div><div class="row">'+btn('宝贝<br>抢答','buzz(0)','buzz blue',locked||owner>=0)+btn('家长<br>抢答','buzz(1)','buzz',locked||owner>=0)+'</div>'
- if(m===3)body='<b class="fruit">'+(listen?'听一听':q.e+' '+q.c)+'</b> '+btn('🔊 重听 '+(3-replays),'repeatWord()','',locked||replays>=3)+'<p class="big">'+typed.padEnd(q.w.length,'_')+'</p><div class="row">'+btn(hand?'切换键盘':'切换手写','hand=!hand;draw()','',locked)+btn('退格','edit(-1)','',locked)+btn('确认','answer(typed.toLowerCase())','hot',locked||typed.length!==q.w.length)+'</div>'+(locked?'':hand?'<small>每次写一个大写字母，再点下方候选</small><canvas width="260" height="260"></canvas><div id="suggest"></div>'+btn('清空笔迹','draw()'):'<div class="keys">'+abc.map((c,k)=>btn(c,'edit('+k+')')).join('')+'</div>')
+ if(m===3)body='<b class="fruit">'+(listen?'听一听':q.e+' '+q.c)+'</b> '+btn('🔊 重听 '+(3-replays),'repeatWord()','',locked||replays>=3)+'<p class="big">'+typed.padEnd(q.w.length,'_')+'</p><div class="row">'+btn(hand?'切换键盘':'切换书空','hand=!hand;draw()','',locked)+btn('退格','edit(-1)','',locked)+btn('确认','answer(typed.toLowerCase())','hot',locked||typed.length!==q.w.length)+'</div>'+(locked?'':hand?'<small>书空练习：写一个字母再点下方候选（笔迹比对给候选，非 AI 识别模型）</small><canvas width="260" height="260"></canvas><div id="suggest"></div>'+btn('清空笔迹','draw()'):'<div class="keys">'+abc.map((c,k)=>btn(c,'edit('+k+')')).join('')+'</div>')
  if(m===4)body='<div class="detective"><span class="lens"></span><b>'+q.text+'</b></div><div class="row">'+q.text.replace(/\.$/,'').split(' ').map((v,k)=>btn(v,'detect('+k+')',phase&&v===q.bad?'pick':'',locked||phase)).join('')+'</div>'
  if(m===5)body='<b>'+q.scene+' · '+((records.length-Number(locked))%2?'宝贝问，家长答':'家长问，宝贝答')+'</b><h2>'+q.text+'</h2>'+btn('🔊 听问题','say(q.text,true)')
- if(m===5||m===4&&phase)body+='<div class="row">'+opts.map((v,k)=>btn(v,'answer(opts['+k+'])',locked&&v===q.key?'done':'',locked)).join('')+'</div>'
- page(names[m],'<progress max="'+qs.length+'" value="'+records.length+'"></progress>'+guide()+'<div id="msg" role="status">'+(msg||tip)+'</div><article>'+body+'</article>'+(locked&&m===5?btn('听示范','say(q.key,true)')+btn(icons.ic_mic+'跟读评分','recordVoice()'):'')+(locked?'<p>'+btn(records.length===qs.length?'查看成绩':'下一题','next()','hot')+'</p>':''))
+ if(m===5||m===4&&phase)body+='<div class="row opt-row">'+opts.map((v,k)=>btn(v,'answer(opts['+k+'])',locked&&v===q.key?'done':'',locked)).join('')+'</div>'
+ page((m===0||m===2||m===3?names[m]+' · '+unitNames[u]:names[m]),'<progress max="'+qs.length+'" value="'+records.length+'"></progress>'+guide()+'<div id="msg" role="status">'+(msg||tip)+'</div><article>'+body+'</article>'+(locked&&m===5?btn('听示范','say(q.key,true)')+btn(icons.ic_mic+'跟读评分','recordVoice()'):'')+(locked?'<p>'+btn(records.length===qs.length?'查看成绩':'下一题','next()','hot')+'</p>':''))
  if($('canvas'))ink()
  if(m===0)lines()
  if(locked&&records.at(-1).ok)$('#msg').className='bravo'

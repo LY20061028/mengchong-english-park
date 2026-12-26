@@ -8,7 +8,7 @@ function normalize(lines){
  })
  return out
 }
-const templates=forms.split('|').map((v,i)=>['ABCDEFGHIIJKLMNOPQRSTUVWXYZ'[i],normalize(v.split(',').map(l=>l.split(' ').map(s=>[+s[0],+s[1]])))])
+const templates=forms.split('|').map((v,i)=>['ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i],normalize(v.split(',').map(l=>l.split(' ').map(s=>[+s[0],+s[1]])))])
 function distance(a,b){return a.reduce((sum,[x,y])=>{let best=2;for(let [u,v] of b)best=Math.min(best,(x-u)**2+(y-v)**2);return sum+best},0)/a.length}
 function ink(){
  const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),lines=[]

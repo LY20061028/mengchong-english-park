@@ -303,8 +303,9 @@
     return Array.from(s);
   }
 
-  function localAIReply(role, text) {
-    var opts = { vocabData: VOCAB, learnedWords: learnedSet(), grade: state.profile.grade || 1, unit: 0 };
+  function localAIReply(role, text, extraOpts) {
+    var history = PetAI.normalizeHistory(extraOpts && extraOpts.history);
+    var opts = { vocabData: VOCAB, learnedWords: learnedSet(), grade: state.profile.grade || 1, unit: 0, history: history };
     var vi = PetAI.validateInput(text, role, opts);
     var out;
     var isFb = false, reason = null;
@@ -341,6 +342,7 @@
     var role = opts.role || 'pet';
     var text = String(opts.text || '').slice(0, 300);
     var requestId = opts.requestId || uid('rq-');
+    var history = PetAI.normalizeHistory(opts.history);
     if (!backend.checked) {
       return checkBackend().then(function () { return chat(Object.assign({}, opts, { requestId: requestId })); });
     }
@@ -349,17 +351,17 @@
         method: 'POST', timeoutMs: 9000,
         body: {
           requestId: requestId, role: role, text: text, guestId: guestId,
-          grade: state.profile.grade || 1, unit: 0, learnedWords: learnedSet()
+          grade: state.profile.grade || 1, unit: 0, learnedWords: learnedSet(), history: history
         }
       }).then(function (res) {
         track('ai_dialog', { role: role, isFallback: !!res.isFallback, source: res.source, pattern: res.patternMatched || '' });
         return Object.assign(res, { usedRemote: true });
       }).catch(function () {
         backend.online = false;
-        return localAIReply(role, text);
+        return localAIReply(role, text, { history: history });
       });
     }
-    return Promise.resolve(localAIReply(role, text));
+    return Promise.resolve(localAIReply(role, text, { history: history }));
   }
 
   function chatStats() {
