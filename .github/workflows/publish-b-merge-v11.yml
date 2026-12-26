@@ -1,0 +1,47 @@
+name: Publish B hatch merge v11
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-b-merge-v11.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Apply B patch on dist and publish gh-pages
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 -A "curl/8.0" "https://aka.doubaocdn.com/s/gxcopUd08F" -o /tmp/patch_dist.py
+          test "$(wc -c < /tmp/patch_dist.py)" = "10178"
+          head -c 9 /tmp/patch_dist.py | grep -q "import io"
+          python3 /tmp/patch_dist.py
+          node --check dist/app.js
+          grep -q '?v=11' dist/index.html
+          touch dist/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A dist
+          git commit -m "Merge B three-day hatch fix and outfit coords to v11 [skip ci]"
+          git push origin HEAD:main
+
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          cp -r dist/. /tmp/ghp/
+          touch /tmp/ghp/.nojekyll
+          cd /tmp/ghp
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b gh-pages
+          git add -A
+          git commit -q -m "Publish merge v11 to gh-pages"
+          git push --force https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git gh-pages:gh-pages
