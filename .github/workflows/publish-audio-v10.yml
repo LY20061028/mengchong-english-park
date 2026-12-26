@@ -1,0 +1,49 @@
+name: Publish audio fix v10
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-audio-v10.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download v10 zip and publish to main and gh-pages
+        env:
+          URL1: https://lijnu-180-184-45-100.free.pinggy.net/static_dist_v10.zip
+          URL2: https://qtdjl-180-184-45-100.run.pinggy-free.link/static_dist_v10.zip
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 300 --retry 2 -H "X-Pinggy-No-Screen: true" "$URL1" -o /tmp/dist.zip || curl -fsSL --max-time 300 --retry 2 -H "X-Pinggy-No-Screen: true" "$URL2" -o /tmp/dist.zip
+          python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/dist.zip'); assert z.testzip() is None; print('entries:', len(z.namelist())); z.extractall('/tmp/pkg')"
+          test -f /tmp/pkg/index.html && grep -q '?v=10' /tmp/pkg/index.html && grep -q 'audio.js?v=10' /tmp/pkg/index.html
+          rm -rf dist && mkdir -p dist
+          cp -r /tmp/pkg/. dist/
+          touch dist/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A dist
+          git commit -m "Update dist to audio fix v10 [skip ci]"
+          git push origin HEAD:main
+
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          cp -r dist/. /tmp/ghp/
+          touch /tmp/ghp/.nojekyll
+          cd /tmp/ghp
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b gh-pages
+          git add -A
+          git commit -q -m "Publish audio fix v10 to gh-pages"
+          git push --force https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git gh-pages:gh-pages
