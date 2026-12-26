@@ -729,10 +729,10 @@ function saveParentSettings() {
 function applyParentSettings() {
   const d = state.parentDraft || { ...st.parent };
   st.parent = { ...st.parent, limit: d.limit, remind: d.remind, sound: d.sound };
-  try { localStorage.setItem('petSound0', d.sound ? 'on' : 'off'); localStorage.setItem('petSound1', d.sound ? 'on' : 'off'); } catch (e) { }
   try {
-    const bar = document.querySelector('body > div[style*="sticky"]');
-    if (bar) bar.querySelectorAll('button').forEach(b => { const on = /开/.test(b.textContent); if (on !== !!d.sound) b.click(); });
+    localStorage.setItem('petSound0', d.sound ? 'on' : 'off');
+    localStorage.setItem('petSound1', d.sound ? 'on' : 'off');
+    window.dispatchEvent(new CustomEvent('pet-sound-change'));
   } catch (e) { }
   save(); state.parentDraft = null; toast('已保存家长设置');
   if (d.sound) { try { document.dispatchEvent(new Event('pet-correct')); } catch (e) { } }
@@ -1827,6 +1827,12 @@ function updateOffline() {
 
 /* ---------------- 启动 ---------------- */
 load();
+try {
+  const sndOn = !st.parent || st.parent.sound !== false;
+  localStorage.setItem('petSound0', sndOn ? 'on' : 'off');
+  localStorage.setItem('petSound1', sndOn ? 'on' : 'off');
+  window.dispatchEvent(new CustomEvent('pet-sound-change'));
+} catch (e) { }
 render();
 setTimeout(() => { const sk = $('#skeleton'); if (sk) sk.hidden = true; }, 380);
 autoClaimTasks(); checkBadges(); if (state.view !== 'game') render();

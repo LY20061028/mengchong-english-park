@@ -184,11 +184,34 @@ for(const k of Object.keys(db.wrong||{})){const v=db.wrong[k];if(v&&!v.q){db.wro
 db.wrong=db.wrong||{};db.master=db.master||{};db.history=Array.isArray(db.history)?db.history:[]
 function save(){try{localStorage.setItem('petGamesV1',JSON.stringify(db))}catch{warning='当前浏览器无法保存进度'}}
 let m,u,qs,q,index,opts,records,tries,active,locked,owner,score,seconds,clock,typed,hand=false,listen=false,voice=true,review,phase,level,combo,start,events,left,right,done,chosen,replays,round,rec
+let saySeq=0,sayTimer=null,gameVoices=[]
+function refreshGameVoices(){try{const v=speechSynthesis.getVoices()||[];if(v.length)gameVoices=v}catch(e){}}
+if(window.speechSynthesis){refreshGameVoices();if(typeof speechSynthesis.addEventListener==='function')speechSynthesis.addEventListener('voiceschanged',refreshGameVoices)}
+function pickGameVoice(en){
+ const list=gameVoices.length?gameVoices:(window.speechSynthesis?(speechSynthesis.getVoices()||[]):[])
+ const prefix=en?'en':'zh'
+ return list.find(v=>String(v.lang||'').replace('_','-').toLowerCase().startsWith(prefix))||null
+}
 function say(text,en=false,after){
- if(!window.speechSynthesis){after?.();return}
- speechSynthesis.cancel()
- let s=new SpeechSynthesisUtterance(text);s.lang=en?'en-US':'zh-CN';s.rate=en?.84:1;s.onend=after||null;s.onerror=()=>{if(en&&m===3&&listen&&active&&!locked&&q?.w===text)$('#msg').textContent='看中文拼写吧 · '+q.c}
- speechSynthesis.speak(s)
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){after?.();return}
+ const token=++saySeq
+ if(sayTimer){clearTimeout(sayTimer);sayTimer=null}
+ const doSpeak=()=>{
+  sayTimer=null
+  if(token!==saySeq)return
+  try{
+   const u=new SpeechSynthesisUtterance(text);u.lang=en?'en-US':'zh-CN';u.rate=en?.84:1
+   const v=pickGameVoice(en);if(v){try{u.voice=v}catch(e){}}
+   u.onend=()=>{if(token===saySeq&&after)after()}
+   u.onerror=()=>{if(token===saySeq){if(en&&m===3&&listen&&active&&!locked&&q?.w===text)$('#msg').textContent='看中文拼写吧 · '+q.c;if(after)after()}}
+   speechSynthesis.speak(u)
+  }catch(e){if(after)after()}
+ }
+ // 空闲时同步 speak 保住手机端用户手势上下文；仅在正在朗读/排队时 cancel 并稍作间隔，避免手机 cancel 后立即 speak 丢句
+ try{
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();sayTimer=setTimeout(doSpeak,120)}
+  else doSpeak()
+ }catch(e){if(after)after()}
 }
 function cheer(){
  document.dispatchEvent(new Event('pet-correct'))
@@ -196,7 +219,7 @@ function cheer(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  for(let k=0;k<30;k++){let el=document.createElement('i');el.style.cssText='position:fixed;pointer-events:none;z-index:12;top:-20px;left:'+Math.random()*100+'%;background:'+['#ff8566','#ffc639','#44bbee','#87ce55'][k%4]+';width:9px;height:14px';document.body.append(el);el.animate([{transform:'translateY(0)'},{transform:'translateY(95vh) rotate(600deg)',opacity:0}],900+Math.random()*900).onfinish=()=>el.remove()}
 }
-function stop(){clearInterval(clock);active=false;rec?.abort();window.speechSynthesis?.cancel()}
+function stop(){clearInterval(clock);active=false;rec?.abort();if(sayTimer){clearTimeout(sayTimer);sayTimer=null}saySeq++;window.speechSynthesis?.cancel()}
 function home(){stop();window.scrollTo(0,0);main.className='home';main.innerHTML='<div class="hall"><img src="hall.jpg" alt="游戏乐园">'+[0,1,2,3,4,5].map(k=>'<button aria-label="'+names[k]+'"  onclick="prepare('+k+')"></button>').join('')+'</div><nav>'+btn(icons.ic_book+'错题 '+Object.keys(db.wrong).length,'errors()')+btn(icons.ic_trophy+'成绩','stats()')+btn(voice?'鼓励语音 开':'鼓励语音 关','voice=!voice;home()')+'</nav>'+warning}
 function page(title,body){main.className=active?'playing game'+m:'menu'
  if(!active)window.scrollTo(0,0)
@@ -238,6 +261,7 @@ function hint(){
  }
 }
 function feedback(title,detail){
+ try{document.dispatchEvent(new Event('pet-wrong'))}catch(e){}
  const el=$('#msg')
  el.className='remind'
  el.innerHTML='<strong>'+title+'</strong> '+detail

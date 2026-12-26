@@ -9,6 +9,7 @@
   var speechSynth = typeof window !== 'undefined' ? window.speechSynthesis : null;
   var unlocked = false;
   var cachedVoices = [];
+  var speakSeq = 0;
 
   function refreshVoices() {
     if (!speechSynth) return [];
@@ -57,17 +58,26 @@
       return false;
     }
     try {
-      speechSynth.cancel();
       var u = new SpeechSynthesisUtterance(String(text).slice(0, 300));
       var lang = opts.lang || (/[\u4e00-\u9fa5]/.test(text) ? 'zh-CN' : 'en-US');
       u.lang = lang;
       u.rate = typeof opts.rate === 'number' ? opts.rate : (lang === 'en-US' ? 0.85 : 1);
       u.pitch = 1.05;
       var v = pickVoice(lang);
-      if (v) u.voice = v;
+      if (v) { try { u.voice = v; } catch (e) {} }
       if (opts.onEnd) u.onend = opts.onEnd;
       u.onerror = function () { if (opts.onEnd) { try { opts.onEnd(); } catch (e) {} } };
-      speechSynth.speak(u);
+      var seq = ++speakSeq;
+      var run = function () {
+        if (seq !== speakSeq) return;
+        try { speechSynth.speak(u); } catch (e) {}
+      };
+      if (speechSynth.speaking || speechSynth.pending) {
+        try { speechSynth.cancel(); } catch (e) {}
+        setTimeout(run, 100);
+      } else {
+        run();
+      }
       return true;
     } catch (e) {
       return false;
@@ -75,6 +85,7 @@
   }
 
   function stopSpeak() {
+    speakSeq++;
     try { if (speechSynth) speechSynth.cancel(); } catch (e) {}
   }
 
